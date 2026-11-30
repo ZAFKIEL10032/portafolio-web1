@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro" data-paleta="azul">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kevin Rossel · Portafolio Desarrollo Web I</title>
+  <meta name="description" content="Actividades de Desarrollo Web I de Kevin Rossel Figueroa: HTML, CSS, Bootstrap, JavaScript y Git.">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("dj-tema");if(t)document.documentElement.setAttribute("data-tema",t);}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/estilos.css">
+</head>
+<body>
+  <div class="progreso-lectura"></div>
+  <div class="fondo-deco"></div>
+  <div class="luz luz-1"></div>
+  <div class="luz luz-2"></div>
+  <canvas id="particulas" aria-hidden="true"></canvas>
+  <div class="luz-cursor" aria-hidden="true"></div>
+  <div class="ruido" aria-hidden="true"></div>
+
+  <!-- ===== Menú ===== -->
+  <nav class="navbar navbar-expand-lg navbar-dj fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html"><span>&lt;</span>DevJourney<span>/&gt;</span></a>
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button class="btn-icono" id="btnTema" type="button" aria-label="Cambiar tema"><i class="bi bi-sun"></i></button>
+        <button class="navbar-toggler btn-icono" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav mx-auto gap-lg-1 py-3 py-lg-0">
+          <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house"></i> Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="../estudiante1/index.html">Dariel</a></li>
+          <li class="nav-item"><a class="nav-link active" href="index.html">Kevin</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== Perfil ===== -->
+    <header class="perfil">
+      <div class="container">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-7 revelar">
+            <div class="vidrio p-4 p-md-5 h-100 banner-perfil">
+              <span class="franja"></span>
+              <span class="nombre-fondo" aria-hidden="true">KEVIN</span>
+              <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-4 mb-4">
+                <div class="avatar azul">KR</div>
+                <div>
+                  <span class="estado me-2">Portafolio activo</span><span class="etiqueta-seccion">// estudiante 2</span>
+                  <h1 class="h2 fw-bold mb-1 mt-1">Kevin Rossel Figueroa</h1>
+                  <p class="texto-2 mb-0">Estudiante de Ingeniería de Sistemas Informáticos · Universidad del Valle, Santa Cruz</p>
+                </div>
+              </div>
+              <p class="texto-2">Este es mi recorrido en Desarrollo Web I: desde los primeros ejercicios con HTML hasta JavaScript y el trabajo en equipo con Git y GitHub. Aquí está cada trabajo, con su captura y una vista previa real.</p>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <a class="btn-dj btn-dj-borde btn-dj-sm" href="https://github.com/rosselfigueroak" target="_blank" rel="noopener"><i class="bi bi-github"></i> rosselfigueroak</a>
+                <a class="btn-dj btn-dj-borde btn-dj-sm" href="#actividades"><i class="bi bi-arrow-down"></i> Ver actividades</a>
+              </div>
+              <div class="row g-3">
+                <div class="col-4"><div class="stat vidrio py-3"><div class="numero fs-2" data-perfil="total">0</div><div class="etq">actividades</div></div></div>
+                <div class="col-4"><div class="stat vidrio py-3"><div class="numero fs-2" data-perfil="sitios">0</div><div class="etq">sitios web</div></div></div>
+                <div class="col-4"><div class="stat vidrio py-3"><div class="numero fs-2" data-perfil="docs">0</div><div class="etq">informes</div></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 revelar">
+            <div class="vidrio p-4 p-md-5 h-100">
+              <div class="d-flex align-items-center gap-4 mb-4">
+                <div class="anillo">
+                  <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">
+                    <defs><linearGradient id="degradadoAnillo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--violeta)"/><stop offset="1" style="stop-color:var(--cian)"/></linearGradient></defs>
+                    <circle class="fondo" cx="60" cy="60" r="52" fill="none" stroke-width="10"/>
+                    <circle class="valor" id="anilloValor" cx="60" cy="60" r="52" fill="none" stroke-width="10"/>
+                  </svg>
+                  <div class="centro"><strong><span id="anilloTexto" data-contar="0">0</span>%</strong><small>unidades</small></div>
+                </div>
+                <div>
+                  <h2 class="h5 mb-1">Avance por unidad</h2>
+                  <p class="texto-3 small mb-0">Trabajos presentados en cada unidad del semestre</p>
+                </div>
+              </div>
+              <div id="barrasUnidades"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Actividades ===== -->
+    <section id="actividades" class="pb-5">
+      <div class="container">
+        <div class="filtros vidrio d-flex flex-column flex-xl-row gap-2 align-items-xl-center">
+          <div class="lista-filtros d-flex gap-2" id="filtros" role="group" aria-label="Filtrar por unidad"></div>
+          <div class="d-flex gap-2 align-items-center ms-xl-auto">
+            <div class="buscador flex-grow-1">
+              <i class="bi bi-search"></i>
+              <input type="search" id="buscador" placeholder="Buscar: bootstrap, dom, git…" aria-label="Buscar actividades">
+            </div>
+            <span class="texto-3 small mono text-nowrap" id="contadorResultados"></span>
+          </div>
+        </div>
+
+        <div id="listaActividades" data-estudiante="estudiante2"></div>
+        <div class="sin-resultados" id="sinResultados"><i class="bi bi-search"></i><p class="mt-2">No hay actividades que coincidan con tu búsqueda.</p></div>
+        <noscript><p class="texto-2 mt-4">Activa JavaScript para ver las actividades. También puedes abrirlas directamente desde la carpeta <code>actividades/</code>.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Modal de detalles ===== -->
+  <div class="modal fade" id="modalDetalle" tabindex="-1" aria-labelledby="modalTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title h4" id="modalTitulo">Actividad</h2>
+            <div id="modalSub" class="mt-1"></div>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-lg-8"><div id="modalVista"></div></div>
+            <div class="col-lg-4">
+              <h3 class="h6 texto-3 text-uppercase small">Descripción</h3>
+              <p id="modalDescripcion" class="texto-2"></p>
+              <h3 class="h6 texto-3 text-uppercase small">Lo que hice</h3>
+              <ul id="modalPuntos" class="texto-2 small ps-3"></ul>
+              <div id="modalEnlaces" class="d-flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+          <div class="mt-4">
+            <h3 class="h6 texto-3 text-uppercase small mb-3">Capturas</h3>
+            <div class="row g-3 galeria-extra" id="modalGaleria"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visor de capturas ampliadas -->
+  <div class="visor" id="visor" aria-hidden="true"><img src="" alt="Captura ampliada"></div>
+
+  <footer class="pie">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+      <span><a href="../index.html" class="mono">&lt;DevJourney/&gt;</a> · Kevin Rossel Figueroa · <span id="anio">2026</span></span>
+      <span>Desarrollo Web I · Universidad del Valle</span>
+    </div>
+  </footer>
+
+  <button class="btn-icono subir" type="button" aria-label="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="js/datos.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
