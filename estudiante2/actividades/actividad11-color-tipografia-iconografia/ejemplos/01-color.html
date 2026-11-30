@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo 1 - Uso del color en CSS</title>
+  <style>
+    /* ============================================================
+       1. VARIABLES DE COLOR (paleta del sitio)
+       Se definen una sola vez en :root y se reutilizan con var().
+       Si mañana cambia el color de la marca, se cambia aquí y listo.
+       ============================================================ */
+    :root {
+      --primario:   #1E6FD9;   /* azul: confianza, botones principales */
+      --secundario: #F2A541;   /* naranja: acentos, llamadas de atención */
+      --exito:      #2E9E5B;   /* verde: mensajes correctos */
+      --error:      #D64545;   /* rojo: errores y alertas */
+      --texto:      #1F2933;   /* casi negro: mejor lectura que #000 */
+      --fondo:      #F7F9FC;   /* gris muy claro para el fondo */
+      --tarjeta:    #FFFFFF;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--fondo);
+      color: var(--texto);
+      margin: 0;
+      padding: 24px;
+    }
+
+    h1 { color: var(--primario); margin-top: 0; }
+    h2 { border-bottom: 3px solid var(--secundario); padding-bottom: 4px; }
+
+    .grid { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ============================================================
+       2. FORMAS DE ESCRIBIR UN COLOR
+       Las 6 muestras usan el MISMO tono de azul: 4 notaciones
+       opacas y 2 semitransparentes (canal alfa).
+       ============================================================ */
+    .muestra {
+      width: 150px; height: 90px;
+      border-radius: 8px;
+      color: #fff; font-size: 13px; font-weight: bold;
+      display: flex; align-items: flex-end; padding: 8px;
+      box-sizing: border-box;
+    }
+    .nombre { background-color: royalblue; }              /* palabra clave  */
+    .hex    { background-color: #4169E1; }                /* hexadecimal    */
+    .rgb    { background-color: rgb(65, 105, 225); }      /* rojo,verde,azul */
+    .hsl    { background-color: hsl(225, 73%, 57%); }     /* tono,sat,luz   */
+    .rgba   { background-color: rgba(65, 105, 225, 0.5); color: var(--texto); } /* 50% transparente */
+    .hsla   { background-color: hsl(225 73% 57% / 0.25); color: var(--texto); } /* 25% opaco */
+
+    /* ============================================================
+       3. PROPIEDADES QUE ACEPTAN COLOR
+       ============================================================ */
+    .tarjeta {
+      background-color: var(--tarjeta);      /* fondo           */
+      color: var(--texto);                   /* texto           */
+      border: 2px solid var(--primario);     /* borde           */
+      box-shadow: 0 4px 12px rgba(0,0,0,.12);/* sombra          */
+      border-radius: 10px;
+      padding: 16px; width: 260px;
+    }
+    .tarjeta a { color: var(--primario); }   /* enlaces         */
+    .tarjeta a:hover { color: var(--secundario); }
+
+    /* Botones con colores semánticos */
+    .btn {
+      border: none; border-radius: 6px;
+      padding: 10px 18px; margin: 4px;
+      color: #fff; font-size: 15px; cursor: pointer;
+      transition: background-color .3s;       /* cambio suave al pasar el mouse */
+    }
+    .btn-primario { background: var(--primario); }
+    .btn-primario:hover { background: #1557ad; }
+    .btn-exito    { background: var(--exito); }
+    .btn-error    { background: var(--error); }
+
+    /* ============================================================
+       4. DEGRADADOS (gradients)
+       ============================================================ */
+    .degradado-lineal {
+      background: linear-gradient(90deg, var(--primario), var(--secundario));
+    }
+    .degradado-radial {
+      background: radial-gradient(circle, #ffffff, var(--primario));
+    }
+    .banda { height: 70px; border-radius: 8px; flex: 1 1 280px;
+             display:flex; align-items:center; justify-content:center;
+             color:#fff; font-weight:bold; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+
+    /* ============================================================
+       5. CONTRASTE Y ACCESIBILIDAD
+       WCAG pide contraste mínimo de 4.5:1 para texto normal.
+       ============================================================ */
+    .contraste { padding: 14px; border-radius: 6px; flex: 1 1 280px; font-size: 16px; }
+    .malo  { background: #FFFF99; color: #CCCC66; }   /* ≈ 1.6:1  NO se lee   */
+    .bueno { background: #FFFF99; color: #333333; }   /* ≈ 12:1   se lee bien */
+
+    /* ============================================================
+       6. MODO OSCURO AUTOMÁTICO
+       Si el sistema del usuario está en oscuro, se redefinen las variables.
+       ============================================================ */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --texto:   #E4E7EB;
+        --fondo:   #12171F;
+        --tarjeta: #1C2430;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Uso del color en HTML y CSS</h1>
+
+  <h2>1. Paleta del sitio (variables CSS)</h2>
+  <div class="grid">
+    <div class="muestra" style="background:var(--primario)">--primario #1E6FD9</div>
+    <div class="muestra" style="background:var(--secundario)">--secundario #F2A541</div>
+    <div class="muestra" style="background:var(--exito)">--exito #2E9E5B</div>
+    <div class="muestra" style="background:var(--error)">--error #D64545</div>
+  </div>
+
+  <h2>2. Un mismo color, distintas notaciones</h2>
+  <div class="grid">
+    <div class="muestra nombre">royalblue</div>
+    <div class="muestra hex">#4169E1</div>
+    <div class="muestra rgb">rgb(65,105,225)</div>
+    <div class="muestra hsl">hsl(225,73%,57%)</div>
+    <div class="muestra rgba">rgba(... , 0.5)</div>
+    <div class="muestra hsla">hsl(... / 0.25)</div>
+  </div>
+
+  <h2>3. Propiedades que usan color</h2>
+  <div class="grid">
+    <div class="tarjeta">
+      <strong>Tarjeta de ejemplo</strong>
+      <p>Fondo, texto, borde y sombra usan color. <a href="#">Este enlace</a> cambia al pasar el mouse.</p>
+    </div>
+    <div>
+      <button class="btn btn-primario">Guardar</button>
+      <button class="btn btn-exito">Aceptar</button>
+      <button class="btn btn-error">Eliminar</button>
+    </div>
+  </div>
+
+  <h2>4. Degradados</h2>
+  <div class="grid">
+    <div class="banda degradado-lineal">linear-gradient</div>
+    <div class="banda degradado-radial">radial-gradient</div>
+  </div>
+
+  <h2>5. Contraste (accesibilidad)</h2>
+  <div class="grid">
+    <div class="contraste malo">❌ Contraste bajo: difícil de leer</div>
+    <div class="contraste bueno">✅ Contraste alto: fácil de leer</div>
+  </div>
+</body>
+</html>

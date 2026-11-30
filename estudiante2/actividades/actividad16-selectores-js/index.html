@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorando el Sistema Solar</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #0b1026; color: #e8ecff; }
+    header { background: #1b2350; padding: 20px; text-align: center; }
+    nav button { margin: 4px; padding: 8px 14px; border: none; border-radius: 6px; cursor: pointer; }
+    main { max-width: 900px; margin: auto; padding: 20px; }
+    .planeta { background: #18204a; border-radius: 10px; padding: 15px; margin: 12px 0; }
+    .resaltado { border: 2px solid #ffd54f; background: #2a3270; }
+    .oculto { display: none; }
+    p.dato { color: #ffd54f; }
+    form { background: #18204a; padding: 15px; border-radius: 10px; }
+    #mensaje { margin-top: 10px; font-weight: bold; color: #7CFC9A; }
+    footer { text-align: center; padding: 15px; font-size: 14px; color: #9aa3d6; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1 id="titulo">Explorando el Sistema Solar</h1>
+    <nav>
+      <button id="btnTitulo">Cambiar título (getElementById)</button>
+      <button id="btnResaltar">Resaltar planetas (getElementsByClassName)</button>
+      <button id="btnParrafos">Contar párrafos (getElementsByTagName)</button>
+      <button id="btnGaseosos">Mostrar/ocultar gaseosos (varias clases)</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="planetas">
+      <article class="planeta rocoso">
+        <h2>Mercurio</h2>
+        <p>Es el planeta más cercano al Sol y el más pequeño del sistema.</p>
+        <p class="dato">Un año dura 88 días terrestres.</p>
+      </article>
+
+      <article class="planeta rocoso">
+        <h2>Tierra</h2>
+        <p>Nuestro hogar, el único planeta conocido con vida.</p>
+        <p class="dato">Tiene un satélite natural: la Luna.</p>
+      </article>
+
+      <article class="planeta rocoso">
+        <h2>Marte</h2>
+        <p>Conocido como el planeta rojo por el óxido de hierro de su superficie.</p>
+        <p class="dato">Tiene el volcán más alto del sistema: el Monte Olimpo.</p>
+      </article>
+
+      <article class="planeta gaseoso">
+        <h2>Júpiter</h2>
+        <p>El planeta más grande, un gigante gaseoso.</p>
+        <p class="dato">Su Gran Mancha Roja es una tormenta gigante.</p>
+      </article>
+
+      <article class="planeta gaseoso">
+        <h2>Saturno</h2>
+        <p>Famoso por sus impresionantes anillos de hielo y roca.</p>
+        <p class="dato">Es tan poco denso que flotaría en el agua.</p>
+      </article>
+    </section>
+
+    <p id="resultado">Presiona un botón para ver los selectores en acción.</p>
+
+    <h2>Encuesta: ¿Cuál es tu planeta favorito?</h2>
+    <form id="formEncuesta">
+      <label>Tu nombre: <input type="text" name="nombre"></label><br><br>
+
+      <label><input type="radio" name="planeta" value="Mercurio"> Mercurio</label>
+      <label><input type="radio" name="planeta" value="Tierra"> Tierra</label>
+      <label><input type="radio" name="planeta" value="Marte"> Marte</label>
+      <label><input type="radio" name="planeta" value="Júpiter"> Júpiter</label>
+      <label><input type="radio" name="planeta" value="Saturno"> Saturno</label>
+      <br><br>
+      <button type="button" id="btnVotar">Votar (getElementsByName)</button>
+      <div id="mensaje"></div>
+    </form>
+  </main>
+
+  <footer>
+    <p>Trabajo práctico U4 - Selectores en JavaScript</p>
+  </footer>
+
+  <!-- El script se carga al final para que el DOM ya exista -->
+  <script src="js/app.js"></script>
+</body>
+</html>

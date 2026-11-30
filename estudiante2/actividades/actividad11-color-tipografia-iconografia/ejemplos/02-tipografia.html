@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo 2 - Tipografía en CSS</title>
+
+  <!-- 1. FUENTES WEB en local (vendor/), ya no necesitan internet -->
+  <link rel="stylesheet" href="vendor/fonts/roboto/300.css">
+  <link rel="stylesheet" href="vendor/fonts/roboto/400.css">
+  <link rel="stylesheet" href="vendor/fonts/roboto/700.css">
+  <link rel="stylesheet" href="vendor/fonts/playfair-display/700.css">
+  <link rel="stylesheet" href="vendor/fonts/fira-code/400.css">
+
+  <style>
+    /* ============================================================
+       2. FUENTE BASE Y PILA DE RESPALDO (font stack)
+       Si "Roboto" no carga, el navegador prueba Arial, luego
+       cualquier sans-serif del sistema.
+       ============================================================ */
+    :root {
+      --fuente-texto:   "Roboto", Arial, sans-serif;
+      --fuente-titulos: "Playfair Display", Georgia, serif;
+      --fuente-codigo:  "Fira Code", "Courier New", monospace;
+    }
+
+    html { font-size: 16px; }      /* 1rem = 16px */
+
+    body {
+      font-family: var(--fuente-texto);
+      font-size: 1rem;
+      line-height: 1.6;            /* interlineado cómodo para leer */
+      color: #222;
+      max-width: 820px;            /* líneas de ~70 caracteres     */
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    h1, h2 { font-family: var(--fuente-titulos); line-height: 1.2; }
+    h1 { font-size: 2.5rem; margin-top: 0; }
+    h2 { font-size: 1.6rem; margin-top: 2rem; color: #1E6FD9; }
+
+    /* ============================================================
+       3. FAMILIAS GENÉRICAS
+       ============================================================ */
+    .serif      { font-family: Georgia, "Times New Roman", serif; }
+    .sans       { font-family: Arial, Helvetica, sans-serif; }
+    .mono       { font-family: var(--fuente-codigo); }
+    .cursiva    { font-family: "Brush Script MT", cursive; }
+
+    .fila { font-size: 1.3rem; margin: 6px 0; }
+    .fila small { font-size: .8rem; color: #777; font-family: var(--fuente-texto); }
+
+    /* ============================================================
+       4. PROPIEDADES DE TEXTO MÁS USADAS
+       ============================================================ */
+    .peso-300 { font-weight: 300; }            /* light  */
+    .peso-400 { font-weight: 400; }            /* normal */
+    .peso-700 { font-weight: 700; }            /* bold   */
+    .italica  { font-style: italic; }
+    .mayus    { text-transform: uppercase; letter-spacing: 3px; }
+    .subrayado{ text-decoration: underline wavy #F2A541; }
+    .sombra   { text-shadow: 2px 2px 4px rgba(0,0,0,.3); }
+
+    /* ============================================================
+       5. ESCALA TIPOGRÁFICA con unidades relativas (rem)
+       Cada tamaño es 1.25 veces el anterior.
+       ============================================================ */
+    .escala p { margin: 2px 0; }
+    .t-sm  { font-size: 0.8rem;  }
+    .t-base{ font-size: 1rem;    }
+    .t-md  { font-size: 1.25rem; }
+    .t-lg  { font-size: 1.563rem;}
+    .t-xl  { font-size: 1.953rem;}
+
+    /* ============================================================
+       6. TEXTO FLUIDO: clamp(mínimo, ideal, máximo)
+       El título crece con el ancho de la ventana pero nunca
+       baja de 1.5rem ni pasa de 3rem.
+       ============================================================ */
+    .fluido { font-size: clamp(1.5rem, 4vw, 3rem); font-family: var(--fuente-titulos); }
+
+    /* ============================================================
+       7. INTERLINEADO: comparación
+       ============================================================ */
+    .comparar { display: flex; gap: 16px; flex-wrap: wrap; }
+    .comparar p { flex: 1 1 300px; background: #F4F6FA; padding: 12px; border-radius: 6px; margin: 0; }
+    .apretado { line-height: 1.0; }
+    .comodo   { line-height: 1.7; }
+  </style>
+</head>
+<body>
+  <h1>Tipografía en HTML y CSS</h1>
+  <p>Este párrafo usa <strong>Roboto</strong> (Google Fonts). Los títulos usan <strong>Playfair Display</strong> y el código usa <code class="mono">Fira Code</code>.</p>
+
+  <h2>Familias genéricas</h2>
+  <p class="fila serif">Serif: con remates, clásica <small>— Georgia</small></p>
+  <p class="fila sans">Sans-serif: sin remates, moderna <small>— Arial</small></p>
+  <p class="fila mono">Monospace: ancho fijo <small>— Fira Code</small></p>
+  <p class="fila cursiva">Cursive: imita escritura a mano <small>— cursive</small></p>
+
+  <h2>Peso, estilo y decoración</h2>
+  <p class="peso-300">font-weight: 300 (light)</p>
+  <p class="peso-400">font-weight: 400 (normal)</p>
+  <p class="peso-700">font-weight: 700 (bold)</p>
+  <p class="italica">font-style: italic</p>
+  <p class="mayus">text-transform + letter-spacing</p>
+  <p class="subrayado">text-decoration: underline wavy</p>
+  <p class="sombra peso-700">text-shadow</p>
+
+  <h2>Escala tipográfica (rem)</h2>
+  <div class="escala">
+    <p class="t-xl">1.953rem — Título</p>
+    <p class="t-lg">1.563rem — Subtítulo</p>
+    <p class="t-md">1.25rem — Destacado</p>
+    <p class="t-base">1rem — Texto normal</p>
+    <p class="t-sm">0.8rem — Nota pequeña</p>
+  </div>
+
+  <h2>Texto fluido con clamp()</h2>
+  <p class="fluido">Cambia el ancho de la ventana</p>
+
+  <h2>Interlineado (line-height)</h2>
+  <div class="comparar">
+    <p class="apretado"><strong>line-height: 1.0</strong> — Las líneas quedan pegadas y el ojo se pierde al saltar de una línea a la siguiente, sobre todo en párrafos largos.</p>
+    <p class="comodo"><strong>line-height: 1.7</strong> — Hay aire entre líneas y la lectura es más cómoda. Para texto de cuerpo se recomienda entre 1.5 y 1.7.</p>
+  </div>
+</body>
+</html>
