@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Álbum de recetas de cocina adaptado del ejemplo Album de Bootstrap">
+    <title>Álbum de Recetas · Bootstrap 5.3.8</title>
+    <!--colocamos el vinculo de bootstrap (local) -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<body>
+
+  <!-- ===================== HEADER (ejemplo Album) ===================== -->
+  <header data-bs-theme="dark">
+    <div class="collapse text-bg-dark" id="navbarHeader">
+      <div class="container">
+        <div class="row">
+          <div class="col-sm-8 col-md-7 py-4">
+            <h4>Sobre nosotros</h4>
+            <p class="text-body-secondary">
+              Álbum de Recetas es una colección de platos fáciles de preparar en casa.
+              Cada tarjeta muestra el plato, una breve descripción y el tiempo aproximado de preparación.
+            </p>
+          </div>
+          <div class="col-sm-4 offset-md-1 py-4">
+            <h4>Contacto</h4>
+            <ul class="list-unstyled">
+              <li><a href="#" class="text-white">Instagram</a></li>
+              <li><a href="#" class="text-white">Facebook</a></li>
+              <li><a href="#" class="text-white">Escríbenos un correo</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="navbar navbar-dark bg-dark shadow-sm">
+      <div class="container">
+        <a href="#" class="navbar-brand d-flex align-items-center">
+          <strong>🍳 Álbum de Recetas</strong>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarHeader"
+                aria-controls="navbarHeader" aria-expanded="false" aria-label="Mostrar menú">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== PRESENTACIÓN ===================== -->
+    <section class="py-5 text-center container">
+      <div class="row py-lg-5">
+        <div class="col-lg-6 col-md-8 mx-auto">
+          <h1 class="fw-light">Recetas del mundo</h1>
+          <p class="lead text-body-secondary">
+            Descubre platos de distintos países, desde una pasta italiana hasta un ramen japonés.
+            Elige una receta, revisa el tiempo de preparación y ¡manos a la obra!
+          </p>
+          <p>
+            <a href="#recetas" class="btn btn-primary my-2">Ver recetas</a>
+            <a href="#" class="btn btn-secondary my-2">Enviar mi receta</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ÁLBUM (grilla de tarjetas) ===================== -->
+    <section id="recetas" class="album py-5 bg-body-tertiary">
+      <div class="container">
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+          <div class="col">
+            <article class="card shadow-sm h-100">
+              <img src="img/lasana.jpeg" class="card-img-top" alt="Lasaña" width="100%" height="225" style="object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">Lasaña</h3>
+                <p class="card-text">Capas de pasta, salsa boloñesa y bechamel gratinada al horno.</p>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Ver receta</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button>
+                  </div>
+                  <small class="text-body-secondary">60 min</small>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card shadow-sm h-100">
+              <img src="img/sushi.jpeg" class="card-img-top" alt="Sushi" width="100%" height="225" style="object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">Sushi</h3>
+                <p class="card-text">Arroz avinagrado con salmón, palta y pepino enrollado en alga nori.</p>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Ver receta</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button>
+                  </div>
+                  <small class="text-body-secondary">45 min</small>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card shadow-sm h-100">
+              <img src="img/tac.jpeg" class="card-img-top" alt="Tacos" width="100%" height="225" style="object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">Tacos</h3>
+                <p class="card-text">Tortillas de maíz con carne al pastor, cebolla, cilantro y piña.</p>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Ver receta</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button>
+                  </div>
+                  <small class="text-body-secondary">30 min</small>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card shadow-sm h-100">
+              <img src="img/pae.jpeg" class="card-img-top" alt="Paella" width="100%" height="225" style="object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">Paella</h3>
+                <p class="card-text">Arroz con azafrán, mariscos y pollo cocinado en paellera.</p>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Ver receta</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button>
+                  </div>
+                  <small class="text-body-secondary">50 min</small>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card shadow-sm h-100">
+              <img src="img/ramen.jpeg" class="card-img-top" alt="Ramen" width="100%" height="225" style="object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">Ramen</h3>
+                <p class="card-text">Caldo intenso con fideos, huevo marinado, cerdo y cebollín.</p>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Ver receta</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button>
+                  </div>
+                  <small class="text-body-secondary">90 min</small>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card shadow-sm h-100">
+              <img src="img/pizaz.jpeg" class="card-img-top" alt="Pizza" width="100%" height="225" style="object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">Pizza</h3>
+                <p class="card-text">Masa casera, salsa de tomate, mozzarella y albahaca fresca.</p>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Ver receta</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button>
+                  </div>
+                  <small class="text-body-secondary">40 min</small>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card shadow-sm h-100">
+              <img src="img/cafe.jpeg" class="card-img-top" alt="Brownies" width="100%" height="225" style="object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">Brownies</h3>
+                <p class="card-text">Bizcocho húmedo de chocolate con nueces, listo en una bandeja.</p>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Ver receta</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button>
+                  </div>
+                  <small class="text-body-secondary">35 min</small>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card shadow-sm h-100">
+              <img src="img/cesar.jpeg" class="card-img-top" alt="Ensalada César" width="100%" height="225" style="object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">Ensalada César</h3>
+                <p class="card-text">Lechuga romana, crutones, parmesano y aderezo cremoso.</p>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Ver receta</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button>
+                  </div>
+                  <small class="text-body-secondary">15 min</small>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card shadow-sm h-100">
+              <img src="img/kk.jpeg" class="card-img-top" alt="Panqueques" width="100%" height="225" style="object-fit: cover;">
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5">Panqueques</h3>
+                <p class="card-text">Panqueques esponjosos con miel, frutillas y crema.</p>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Ver receta</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary">Guardar</button>
+                  </div>
+                  <small class="text-body-secondary">20 min</small>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="text-body-secondary py-5">
+    <div class="container">
+      <p class="float-end mb-1">
+        <a href="#">Volver arriba</a>
+      </p>
+      <p class="mb-1">Álbum de Recetas &copy; 2026 – Ejemplo <em>Album</em> de Bootstrap 5.3.8 adaptado.</p>
+      <p class="mb-0">
+        Estudiante: [Tu nombre completo] · Materia: [Nombre de la materia] · Docente: [Nombre del docente] · Univalle
+      </p>
+    </div>
+  </footer>
+
+<!--incluir js externo con src (local)-->
+<script src="js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
