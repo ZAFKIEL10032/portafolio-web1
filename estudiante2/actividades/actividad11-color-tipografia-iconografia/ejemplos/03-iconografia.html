@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo 3 - Iconografía en HTML y CSS</title>
+
+  <!-- 1. LIBRERÍAS DE ÍCONOS en local (vendor/) -->
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
+  <!-- Material Icons de Google -->
+  <link rel="stylesheet" href="vendor/material-icons/material-icons.css">
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1F2933; background: #F7F9FC;
+      max-width: 900px; margin: 0 auto; padding: 24px;
+    }
+    h1 { margin-top: 0; color: #1E6FD9; }
+    h2 { border-bottom: 3px solid #F2A541; padding-bottom: 4px; margin-top: 28px; }
+    .fila { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .caja {
+      background: #fff; border-radius: 10px; padding: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.08);
+      text-align: center; min-width: 110px; font-size: 13px;
+    }
+
+    /* ============================================================
+       2. FONT AWESOME: los íconos son "letras" de una fuente,
+       así que se les aplica color y tamaño como a un texto.
+       ============================================================ */
+    .fa-solid, .fa-regular, .fa-brands { font-size: 32px; display: block; margin-bottom: 6px; }
+    .azul    { color: #1E6FD9; }
+    .rojo    { color: #D64545; }
+    .verde   { color: #2E9E5B; }
+    .naranja { color: #F2A541; }
+
+    /* ============================================================
+       3. MATERIAL ICONS: se escribe el NOMBRE del ícono como texto
+       ============================================================ */
+    .material-icons { font-size: 36px; color: #1E6FD9; display: block; margin-bottom: 6px; }
+    .material-icons.grande { font-size: 56px; }
+
+    /* ============================================================
+       4. SVG EN LÍNEA: no depende de internet, escala sin perder
+       calidad y se colorea con "fill" o "stroke".
+       currentColor = usa el mismo color del texto del padre.
+       ============================================================ */
+    .svg-icono { width: 40px; height: 40px; fill: currentColor; }
+    .svg-borde { width: 40px; height: 40px; fill: none; stroke: currentColor;
+                 stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ============================================================
+       5. ÍCONOS EN BOTONES Y MENÚS (uso real)
+       ============================================================ */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #1E6FD9; color: #fff; border: none;
+      padding: 10px 18px; border-radius: 6px; font-size: 15px; cursor: pointer;
+    }
+    .btn i { font-size: 16px; }                 /* el ícono hereda el color blanco */
+    .btn.peligro { background: #D64545; }
+
+    nav { background: #1F2933; border-radius: 8px; padding: 10px 16px; display: flex; gap: 22px; }
+    nav a { color: #E4E7EB; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+    nav a:hover { color: #F2A541; }
+
+    /* ============================================================
+       6. ANIMACIÓN DE UN ÍCONO con CSS
+       ============================================================ */
+    .girar { animation: giro 1.2s linear infinite; }
+    @keyframes giro { to { transform: rotate(360deg); } }
+
+    /* 7. Ícono con fondo circular (avatar/badge) */
+    .circulo {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #E8F0FC; color: #1E6FD9; font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Iconografía en HTML y CSS</h1>
+
+  <h2>1. Font Awesome</h2>
+  <div class="fila">
+    <div class="caja"><i class="fa-solid fa-house azul"></i>fa-house</div>
+    <div class="caja"><i class="fa-solid fa-user verde"></i>fa-user</div>
+    <div class="caja"><i class="fa-solid fa-heart rojo"></i>fa-heart</div>
+    <div class="caja"><i class="fa-solid fa-star naranja"></i>fa-star</div>
+    <div class="caja"><i class="fa-regular fa-envelope azul"></i>fa-envelope</div>
+    <div class="caja"><i class="fa-brands fa-github"></i>fa-github</div>
+  </div>
+
+  <h2>2. Material Icons (Google)</h2>
+  <div class="fila">
+    <div class="caja"><span class="material-icons">search</span>search</div>
+    <div class="caja"><span class="material-icons">shopping_cart</span>shopping_cart</div>
+    <div class="caja"><span class="material-icons">settings</span>settings</div>
+    <div class="caja"><span class="material-icons grande">delete</span>delete (56px)</div>
+  </div>
+
+  <h2>3. SVG en línea (sin librerías)</h2>
+  <div class="fila">
+    <!-- Ícono relleno: casa -->
+    <div class="caja" style="color:#1E6FD9">
+      <svg class="svg-icono" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/>
+      </svg><br>casa (fill)
+    </div>
+    <!-- Ícono de contorno: check -->
+    <div class="caja" style="color:#2E9E5B">
+      <svg class="svg-borde" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/>
+      </svg><br>check (stroke)
+    </div>
+    <!-- Mismo SVG, otro color: solo cambia el color del padre -->
+    <div class="caja" style="color:#D64545">
+      <svg class="svg-borde" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/>
+      </svg><br>error (stroke)
+    </div>
+  </div>
+
+  <h2>4. Emojis y caracteres Unicode</h2>
+  <div class="fila" style="font-size:30px">
+    <span title="emoji">📧</span><span>📞</span><span>📍</span>
+    <span style="color:#F2A541">★</span><span style="color:#2E9E5B">✔</span><span style="color:#D64545">✖</span>
+    <span>&#9742;</span><!-- ☎ escrito como entidad HTML -->
+  </div>
+
+  <h2>5. Íconos en botones y menús</h2>
+  <div class="fila">
+    <button class="btn"><i class="fa-solid fa-download"></i> Descargar</button>
+    <button class="btn"><i class="fa-solid fa-floppy-disk"></i> Guardar</button>
+    <button class="btn peligro"><i class="fa-solid fa-trash"></i> Eliminar</button>
+    <!-- Botón SOLO con ícono: necesita aria-label para lectores de pantalla -->
+    <button class="btn" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+  </div>
+  <br>
+  <nav>
+    <a href="#"><i class="fa-solid fa-house"></i> Inicio</a>
+    <a href="#"><i class="fa-solid fa-book"></i> Cursos</a>
+    <a href="#"><i class="fa-solid fa-envelope"></i> Contacto</a>
+  </nav>
+
+  <h2>6. Animación y fondos circulares</h2>
+  <div class="fila">
+    <div class="caja"><i class="fa-solid fa-gear girar azul"></i>Cargando…</div>
+    <span class="circulo"><i class="fa-solid fa-bell"></i></span>
+    <span class="circulo" style="background:#E6F5EC;color:#2E9E5B"><i class="fa-solid fa-check"></i></span>
+    <span class="circulo" style="background:#FBE9E9;color:#D64545"><i class="fa-solid fa-xmark"></i></span>
+  </div>
+</body>
+</html>

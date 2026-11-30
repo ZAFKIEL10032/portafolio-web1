@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* utilizar un selector*/
+        /*pornombre de etiqueta*/
+        table{
+            background-color: rgb(42, 165, 52);
+        }
+        input{
+            color: red;
+            background-color: rgb(196, 196, 221);
+        }
+        /*seletor por identificador*/
+        /*se define el atributo id en la etiqueta y seleccionamos con el simbolo #nombreid*/
+        #titulo1{
+            background-color: rgb(166, 166, 214);
+            color: aquamarine;
+        }
+        #titulo2{
+            background-color: rgb(181, 181, 223);
+            color: aquamarine;
+        }
+        #poema1{
+            color: white;
+        }
+        /*selector por clase*/
+        /*se define el atributo class en la etiqueta y seleccionamos con el simbolo"."*/
+        .noches{
+             color: white;
+        }
+        #form{
+            background-color: aquamarine;
+            color: rgb(121, 45, 156);
+        }
+        .pass{
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <!--css en html-->
+    <!--utlizando el atributo stile-->
+    <!-- 1:utilizando el atributo style
+     2:utilizando etiqueta style
+    -->
+    <h2 style="color: rgb(255, 127, 187);background-color: aliceblue;">Incluyendo CSS a HTML</h2>
+    <h3 style="color: blue;background-color: rgb(202, 137, 137);">Tabla de poemas</h3>
+    <table border="1">
+        <tr>
+            <td id="titulo1">
+                POEMA
+            </td>
+            <td id="titulo2">SELECTOR</td>
+        </tr>
+        <tr>
+            <td id="poema1">Mis pasos en esta calle
+
+Resuenan
+
+En otra calle
+
+Donde
+
+Oigo mis pasos
+
+Pasar en esta calle
+
+Donde
+
+Sólo es real la niebla.</td>
+            <td id="poema1">
+                selector por id(poema 1)
+            </td>
+        </tr>
+        <tr>
+            <td class="noches">
+                En las noches claras,
+
+resuelvo el problema de la soledad del ser.
+
+Invito a la luna y con mi sombra somos tres.
+            </td>
+            <td class="noches">selector por clase(noches)</td>
+        </tr>
+    </table><br>
+    <table>
+        <tr>
+            <td>1</td><td>2</td>
+        </tr>
+          <tr>
+            <td>1</td><td>2</td>
+        </tr>
+    </table>
+    <input type="text"value="texto ejemplo"><br>
+    <input type="text"value="otro input"><br>
+    <input type="text"value="otro input"><br><br>
+    <!--crear un formulario con 2 inputs de diferente tipo,
+    selecionar por id y class para pinta
+    agregar un textarea y pintar por nombre de etiqueta-->
+ <form method="post">
+    <label id="form">introduce tu nombre:</label><br>
+    <input type="text"id="form"><br>
+    <label class="pass">Contraseña</label><br>
+    <input type="password"><br>
+    
+    <label for="">Ingrese la descripcion</label><br>
+     <textarea name="" id="titulo1">
+
+     </textarea>
+
+ 
+</form>
+</body>
+</html>

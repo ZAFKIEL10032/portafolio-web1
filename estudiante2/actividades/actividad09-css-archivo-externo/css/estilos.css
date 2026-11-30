@@ -1,0 +1,41 @@
+/*aqui puras reglas css
+ utilizamos selectores */
+ #descripcion1{
+color: rgb(60, 94, 57);
+background-color: bisque;
+font-family: 'Courier New', Courier, monospace;/*tamaño de fuente*/
+font-size: 15px;/*tamaño de texto */
+font-style: italic;/*cursiva*/
+font-weight: bold;/*negrilla*/
+ }
+ .clase{
+    color: rgb(21, 36, 19);
+background-color: rgb(189, 173, 154);
+font-family: Verdana, Geneva, Tahoma, sans-serif;/*tamaño de fuente*/
+font-size: 15px;/*tamaño de texto */
+font-style: italic;/*cursiva*/
+font-weight: bold;/*negrilla*/
+ }
+ /*seleccionan los productos para aplicar diferentes reglas CSS
+ -color
+ -background color
+ -font-size
+ -font-stile
+ -font-weight
+ */
+  #descripcion2{
+color: rgb(72, 209, 60);
+background-color: rgb(41, 32, 22);
+font-family: 'Courier New', Courier, monospace;/*tamaño de fuente*/
+font-size: 15px;/*tamaño de texto */
+font-style: italic;/*cursiva*/
+font-weight: bold;/*negrilla*/
+ }
+  .clase2{
+    color: rgb(41, 59, 38);
+background-color: rgb(126, 126, 148);
+font-family: 'Courier New', Courier, monospace;/*tamaño de fuente*/
+font-size: 15px;/*tamaño de texto */
+font-style: italic;/*cursiva*/
+font-weight: bold;/*negrilla*/
+ }
