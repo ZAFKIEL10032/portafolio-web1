@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Solar</title>
+    <!--colocamos el vinculo css con bootstrap (local)-->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<body class="bg-dark text-light">
+
+    <!-- ========== ENCABEZADO / NAVBAR (menú con 5 opciones) ========== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-secondary fixed-top">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#inicio">&#9728; Sistema Solar</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Mostrar menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#galeria">Galería</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#planetas">Planetas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#enlaces">Enlaces</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main style="padding-top: 70px;">
+
+        <!-- ========== PRESENTACIÓN ========== -->
+        <section id="inicio" class="container py-5 text-center">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 col-lg-8">
+                    <h1 class="display-4 fw-bold">Explorando el Sistema Solar</h1>
+                    <p class="lead text-secondary">
+                        Un recorrido por el Sol y los planetas que giran a su alrededor.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CAROUSEL (5 imágenes en local) ========== -->
+        <section id="galeria" class="container pb-5">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10">
+                    <h2 class="h3 mb-3">Galería</h2>
+                    <div id="carouselSistemaSolar" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#carouselSistemaSolar" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Diapositiva 1"></button>
+                            <button type="button" data-bs-target="#carouselSistemaSolar" data-bs-slide-to="1" aria-label="Diapositiva 2"></button>
+                            <button type="button" data-bs-target="#carouselSistemaSolar" data-bs-slide-to="2" aria-label="Diapositiva 3"></button>
+                            <button type="button" data-bs-target="#carouselSistemaSolar" data-bs-slide-to="3" aria-label="Diapositiva 4"></button>
+                            <button type="button" data-bs-target="#carouselSistemaSolar" data-bs-slide-to="4" aria-label="Diapositiva 5"></button>
+                        </div>
+                        <div class="carousel-inner rounded shadow">
+                            <figure class="carousel-item active m-0">
+                                <img src="img/sol.jpg" class="d-block w-100" alt="El Sol">
+                                <figcaption class="carousel-caption d-none d-md-block">
+                                    <h3>El Sol</h3>
+                                    <p>La estrella que da luz y calor a todo el sistema.</p>
+                                </figcaption>
+                            </figure>
+                            <figure class="carousel-item m-0">
+                                <img src="img/tierra.jpg" class="d-block w-100" alt="La Tierra y la Luna">
+                                <figcaption class="carousel-caption d-none d-md-block">
+                                    <h3>La Tierra</h3>
+                                    <p>Nuestro hogar y el único planeta con vida conocida.</p>
+                                </figcaption>
+                            </figure>
+                            <figure class="carousel-item m-0">
+                                <img src="img/marte.jpg" class="d-block w-100" alt="Marte">
+                                <figcaption class="carousel-caption d-none d-md-block">
+                                    <h3>Marte</h3>
+                                    <p>El planeta rojo, objetivo de muchas misiones.</p>
+                                </figcaption>
+                            </figure>
+                            <figure class="carousel-item m-0">
+                                <img src="img/jupiter.jpg" class="d-block w-100" alt="Júpiter">
+                                <figcaption class="carousel-caption d-none d-md-block">
+                                    <h3>Júpiter</h3>
+                                    <p>El gigante gaseoso más grande del sistema.</p>
+                                </figcaption>
+                            </figure>
+                            <figure class="carousel-item m-0">
+                                <img src="img/saturno.jpg" class="d-block w-100" alt="Saturno">
+                                <figcaption class="carousel-caption d-none d-md-block">
+                                    <h3>Saturno</h3>
+                                    <p>Famoso por su espectacular sistema de anillos.</p>
+                                </figcaption>
+                            </figure>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselSistemaSolar" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Anterior</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselSistemaSolar" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Siguiente</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== 6 CARDS CON DATOS DIFERENTES ========== -->
+        <section id="planetas" class="container pb-5">
+            <h2 class="h3 mb-4">Datos de los planetas</h2>
+            <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-lg-3">
+
+                <div class="col">
+                    <article class="card h-100 bg-black text-light border-secondary">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Mercurio</h3>
+                            <h4 class="card-subtitle h6 text-warning mb-3">El más cercano al Sol</h4>
+                            <p class="card-text">Es el planeta más pequeño. Una vuelta al Sol le toma solo 88 días terrestres.</p>
+                        </div>
+                        <footer class="card-footer border-secondary text-secondary">Diámetro: 4.879 km</footer>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="card h-100 bg-black text-light border-secondary">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Venus</h3>
+                            <h4 class="card-subtitle h6 text-warning mb-3">El más caliente</h4>
+                            <p class="card-text">Su atmósfera densa atrapa el calor y supera los 460 &deg;C en la superficie.</p>
+                        </div>
+                        <footer class="card-footer border-secondary text-secondary">Diámetro: 12.104 km</footer>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="card h-100 bg-black text-light border-secondary">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Tierra</h3>
+                            <h4 class="card-subtitle h6 text-warning mb-3">El planeta azul</h4>
+                            <p class="card-text">Tiene agua líquida en su superficie y un satélite natural: la Luna.</p>
+                        </div>
+                        <footer class="card-footer border-secondary text-secondary">Diámetro: 12.742 km</footer>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="card h-100 bg-black text-light border-secondary">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Marte</h3>
+                            <h4 class="card-subtitle h6 text-warning mb-3">El planeta rojo</h4>
+                            <p class="card-text">Alberga el Monte Olimpo, el volcán más alto conocido del sistema solar.</p>
+                        </div>
+                        <footer class="card-footer border-secondary text-secondary">Diámetro: 6.779 km</footer>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="card h-100 bg-black text-light border-secondary">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Júpiter</h3>
+                            <h4 class="card-subtitle h6 text-warning mb-3">El gigante gaseoso</h4>
+                            <p class="card-text">Su Gran Mancha Roja es una tormenta que se observa desde hace siglos.</p>
+                        </div>
+                        <footer class="card-footer border-secondary text-secondary">Diámetro: 139.820 km</footer>
+                    </article>
+                </div>
+
+                <div class="col">
+                    <article class="card h-100 bg-black text-light border-secondary">
+                        <div class="card-body">
+                            <h3 class="card-title h5">Saturno</h3>
+                            <h4 class="card-subtitle h6 text-warning mb-3">El señor de los anillos</h4>
+                            <p class="card-text">Sus anillos están formados por hielo y roca; su densidad es menor que la del agua.</p>
+                        </div>
+                        <footer class="card-footer border-secondary text-secondary">Diámetro: 116.460 km</footer>
+                    </article>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========== FORMULARIO DE CONTACTO ========== -->
+        <section id="contacto" class="container pb-5">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-10 col-lg-7">
+                    <h2 class="h3 mb-3">Contacto</h2>
+                    <form action="#" method="post" class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label for="correo" class="form-label">Correo electrónico</label>
+                            <input type="email" class="form-control" id="correo" name="correo" placeholder="correo@ejemplo.com" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="asunto" class="form-label">Asunto</label>
+                            <input type="text" class="form-control" id="asunto" name="asunto" placeholder="Asunto del mensaje">
+                        </div>
+                        <div class="col-12">
+                            <label for="mensaje" class="form-label">Mensaje</label>
+                            <textarea class="form-control" id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje" required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-danger">Enviar mensaje</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========== PIE DE PÁGINA (enlaces del tema + datos del estudiante y materia) ========== -->
+    <footer id="enlaces" class="bg-black border-top border-secondary py-4">
+        <div class="container">
+            <div class="row g-4">
+                <section class="col-12 col-md-6">
+                    <h2 class="h5">Enlaces de interés</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li><a class="link-light" href="https://www.nasa.gov/" target="_blank" rel="noopener">NASA</a></li>
+                        <li><a class="link-light" href="https://solarsystem.nasa.gov/" target="_blank" rel="noopener">Exploración del Sistema Solar (NASA)</a></li>
+                        <li><a class="link-light" href="https://www.esa.int/" target="_blank" rel="noopener">Agencia Espacial Europea (ESA)</a></li>
+                        <li><a class="link-light" href="https://es.wikipedia.org/wiki/Sistema_Solar" target="_blank" rel="noopener">Sistema Solar en Wikipedia</a></li>
+                    </ul>
+                </section>
+                <section class="col-12 col-md-6">
+                    <h2 class="h5">Datos del estudiante</h2>
+                    <address class="mb-0">
+                        <strong>Estudiante:</strong> Dariel Isaias Medero Diaz<br>
+                        <strong>Materia:</strong> Programacion Web<br>
+                        <strong>Universidad:</strong> Univalle
+                    </address>
+                </section>
+            </div>
+            <hr class="border-secondary">
+            <p class="text-center text-secondary small mb-0">&copy; 2026 Sistema Solar &mdash; Práctica con Bootstrap 5.3.8 local</p>
+        </div>
+    </footer>
+
+    <!--Colocamos el vinculo JS de bootstrap (local)-->
+    <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
