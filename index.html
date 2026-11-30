@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro" data-paleta="grupo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevJourney · Portafolio de Desarrollo Web I</title>
+  <meta name="description" content="Portafolio digital de los trabajos de Desarrollo Web I: HTML, CSS, Bootstrap, JavaScript y Git.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <!-- Aplica el tema guardado antes de pintar la página (evita un parpadeo) -->
+  <script>try{var t=localStorage.getItem("dj-tema");if(t)document.documentElement.setAttribute("data-tema",t);}catch(e){}</script>
+  <!-- Bootstrap e íconos en local -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/estilos.css">
+</head>
+<body>
+  <div class="progreso-lectura"></div>
+  <div class="fondo-deco"></div>
+  <div class="luz luz-1"></div>
+  <div class="luz luz-2"></div>
+  <canvas id="particulas" aria-hidden="true"></canvas>
+  <div class="luz-cursor" aria-hidden="true"></div>
+  <div class="ruido" aria-hidden="true"></div>
+
+  <!-- ===== Menú ===== -->
+  <nav class="navbar navbar-expand-lg navbar-dj fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#inicio"><span>&lt;</span>DevJourney<span>/&gt;</span></a>
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button class="btn-icono" id="btnTema" type="button" aria-label="Cambiar tema"><i class="bi bi-sun"></i></button>
+        <button class="navbar-toggler btn-icono" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav mx-auto gap-lg-1 py-3 py-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#asignatura">Asignatura</a></li>
+          <li class="nav-item"><a class="nav-link" href="#integrantes">Integrantes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stack">Tecnologías</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== Portada ===== -->
+    <header class="hero" id="inicio">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 revelar">
+            <span class="pildora mb-4"><span class="punto"></span> Proyecto final · Desarrollo Web I · 2026</span>
+            <h1 class="mb-3">De <span class="mono texto-degradado">&lt;html&gt;</span><br>a <span class="mono texto-degradado" data-tipeo='["git push","Bootstrap","JavaScript","GitHub Pages"]'>git push</span><span class="cursor-tipeo"></span></h1>
+            <p class="lead mb-4">Un portafolio digital con todos los trabajos, prácticas y actividades que hicimos durante el semestre: desde los primeros ejercicios con HTML hasta JavaScript y el control de versiones con Git.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#integrantes" class="btn-dj btn-dj-primario"><i class="bi bi-grid-1x2"></i> Ver trabajos</a>
+              <a href="#asignatura" class="btn-dj btn-dj-borde"><i class="bi bi-signpost-split"></i> Recorrido del semestre</a>
+            </div>
+          </div>
+          <div class="col-lg-6 revelar d-none d-md-block position-relative">
+            <span class="insignia flotante" style="top:-18px; left:-6px; animation-delay:-2s"><i class="bi bi-bootstrap"></i> Bootstrap en local</span>
+            <span class="insignia flotante" style="bottom:-20px; right:10px; animation-delay:-4s"><i class="bi bi-github"></i> GitHub Pages</span>
+            <div class="ventana-codigo vidrio">
+              <div class="barra"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><small>portafolio-web1/index.html</small></div>
+<pre><span class="c-com">&lt;!-- Unidad 2: estructura --&gt;</span>
+<span class="c-tag">&lt;section</span> <span class="c-attr">class</span>=<span class="c-str">"container"</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;h1&gt;</span>Desarrollo Web I<span class="c-tag">&lt;/h1&gt;</span>
+<span class="c-tag">&lt;/section&gt;</span>
+
+<span class="c-com">// Unidad 4: el DOM cobra vida</span>
+<span class="c-kw">const</span> tarjetas = document.<span class="c-fn">querySelectorAll</span>(<span class="c-str">".card"</span>);
+tarjetas.<span class="c-fn">forEach</span>(t =&gt; t.classList.<span class="c-fn">add</span>(<span class="c-str">"visible"</span>));
+
+<span class="c-com"># Unidad 5: a producción</span>
+<span class="c-fn">$</span> git commit -m <span class="c-str">"portafolio final"</span>
+<span class="c-fn">$</span> git push origin main</pre>
+            </div>
+          </div>
+        </div>
+        <div class="resplandor"></div>
+
+        <!-- Contadores (se calculan con los datos de cada estudiante) -->
+        <div class="row g-3 mt-5">
+          <div class="col-6 col-md-3 revelar"><div class="stat vidrio"><i class="bi bi-journal-code"></i><div class="numero" data-stat="actividades">0</div><div class="etq">actividades</div></div></div>
+          <div class="col-6 col-md-3 revelar"><div class="stat vidrio"><i class="bi bi-layers"></i><div class="numero" data-stat="unidades">0</div><div class="etq">unidades</div></div></div>
+          <div class="col-6 col-md-3 revelar"><div class="stat vidrio"><i class="bi bi-window-stack"></i><div class="numero" data-stat="sitios">0</div><div class="etq">sitios web</div></div></div>
+          <div class="col-6 col-md-3 revelar"><div class="stat vidrio"><i class="bi bi-people"></i><div class="numero" data-stat="integrantes">0</div><div class="etq">integrantes</div></div></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Sobre la asignatura ===== -->
+    <section class="py-5" id="asignatura">
+      <div class="container">
+        <div class="row g-5 align-items-center mb-5">
+          <div class="col-lg-5 revelar">
+            <span class="etiqueta-seccion">// sobre la asignatura</span>
+            <h2 class="titulo-seccion mt-2">Desarrollo Web I</h2>
+          </div>
+          <div class="col-lg-7 revelar">
+            <p class="texto-2 mb-2">En Desarrollo Web I aprendimos a construir sitios web desde cero. Empezamos entendiendo cómo funciona Internet, los servidores y el hosting; luego estructuramos páginas con HTML, les dimos diseño con CSS y las hicimos adaptables con Bootstrap.</p>
+            <p class="texto-2 mb-0">Después usamos JavaScript para manipular el DOM y crear páginas interactivas, y terminamos trabajando en equipo con Git y GitHub para controlar versiones y publicar proyectos.</p>
+          </div>
+        </div>
+
+        <div class="ruta revelar">
+          <div class="paso" style="--c:var(--u1)"><div class="icono"><i class="bi bi-globe2"></i></div><div><h3>Unidad 1</h3><p>Internet, servidores y hosting</p></div></div>
+          <div class="paso" style="--c:var(--u2)"><div class="icono"><i class="bi bi-filetype-html"></i></div><div><h3>Unidad 2</h3><p>HTML y CSS</p></div></div>
+          <div class="paso" style="--c:var(--u3)"><div class="icono"><i class="bi bi-bootstrap"></i></div><div><h3>Unidad 3</h3><p>Bootstrap y diseño responsivo</p></div></div>
+          <div class="paso" style="--c:var(--u4)"><div class="icono"><i class="bi bi-filetype-js"></i></div><div><h3>Unidad 4</h3><p>JavaScript y el DOM</p></div></div>
+          <div class="paso" style="--c:var(--u5)"><div class="icono"><i class="bi bi-git"></i></div><div><h3>Unidad 5</h3><p>Git, GitHub y trabajo en equipo</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Integrantes ===== -->
+    <section class="py-5" id="integrantes">
+      <div class="container">
+        <div class="text-center mb-5 revelar">
+          <span class="etiqueta-seccion">// integrantes</span>
+          <h2 class="titulo-seccion mt-2">Elige un portafolio</h2>
+          <p class="texto-2 mx-auto" style="max-width:560px">Cada integrante tiene su propia página con todas las actividades que realizó, ordenadas por unidad de aprendizaje.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-6 col-lg-5 revelar">
+            <article class="integrante vidrio borde-vivo paleta-rojo" data-inclinar>
+              <span class="numero-grande" aria-hidden="true">01</span>
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="avatar rojo">DM</div>
+                <div>
+                  <span class="numero-act mono texto-3 small">Estudiante 1</span>
+                  <h3 class="h4 mb-0">Dariel Isaias Medero Diaz</h3>
+                  <span class="texto-2 small">Ing. de Sistemas Informáticos · Univalle</span>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Bootstrap</span><span class="chip">JavaScript</span><span class="chip">Git</span>
+              </div>
+              <div class="d-flex align-items-center gap-2 mb-4"><span class="texto-3 small me-1">Paleta</span>
+                <div class="muestra"><span style="background:#0a0606"></span><span style="background:#ff2d2d"></span><span style="background:#e11d48"></span><span style="background:#ff7a2f"></span></div></div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="texto-2 small"><strong class="text-reset fs-5" data-total-de="estudiante1">0</strong> actividades</span>
+                <a href="estudiante1/index.html" class="btn-dj btn-dj-primario btn-dj-sm">Ver portafolio <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-5 revelar">
+            <article class="integrante vidrio borde-vivo paleta-azul" data-inclinar>
+              <span class="numero-grande" aria-hidden="true">02</span>
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="avatar azul">KR</div>
+                <div>
+                  <span class="numero-act mono texto-3 small">Estudiante 2</span>
+                  <h3 class="h4 mb-0">Kevin Rossel Figueroa</h3>
+                  <span class="texto-2 small">Ing. de Sistemas Informáticos · Univalle</span>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Bootstrap</span><span class="chip">JavaScript</span><span class="chip">Git</span>
+              </div>
+              <div class="d-flex align-items-center gap-2 mb-4"><span class="texto-3 small me-1">Paleta</span>
+                <div class="muestra"><span style="background:#05070d"></span><span style="background:#2563eb"></span><span style="background:#3b82f6"></span><span style="background:#22d3ee"></span></div></div>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="texto-2 small"><strong class="text-reset fs-5" data-total-de="estudiante2">0</strong> actividades</span>
+                <a href="estudiante2/index.html" class="btn-dj btn-dj-primario btn-dj-sm">Ver portafolio <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Tecnologías ===== -->
+    <section class="py-5" id="stack">
+      <div class="container">
+        <div class="text-center mb-5 revelar">
+          <span class="etiqueta-seccion">// stack</span>
+          <h2 class="titulo-seccion mt-2">Tecnologías que usamos</h2>
+        </div>
+        <div class="row g-3 justify-content-center">
+          <div class="col-4 col-md-2 revelar"><div class="tec vidrio" style="--c:#fb923c"><i class="bi bi-filetype-html"></i><span>HTML5</span></div></div>
+          <div class="col-4 col-md-2 revelar"><div class="tec vidrio" style="--c:#60a5fa"><i class="bi bi-filetype-css"></i><span>CSS3</span></div></div>
+          <div class="col-4 col-md-2 revelar"><div class="tec vidrio" style="--c:#a78bfa"><i class="bi bi-bootstrap"></i><span>Bootstrap 5</span></div></div>
+          <div class="col-4 col-md-2 revelar"><div class="tec vidrio" style="--c:#facc15"><i class="bi bi-filetype-js"></i><span>JavaScript</span></div></div>
+          <div class="col-4 col-md-2 revelar"><div class="tec vidrio" style="--c:#f87171"><i class="bi bi-git"></i><span>Git</span></div></div>
+          <div class="col-4 col-md-2 revelar"><div class="tec vidrio" style="--c:#34d399"><i class="bi bi-github"></i><span>GitHub Pages</span></div></div>
+        </div>
+      </div>
+    </section>
+    <div class="cinta mt-5" aria-hidden="true"><div class="pista-cinta"><span><i class="bi bi-filetype-html"></i> HTML5</span><span><i class="bi bi-filetype-css"></i> CSS3</span><span><i class="bi bi-bootstrap"></i> Bootstrap 5</span><span><i class="bi bi-filetype-js"></i> JavaScript</span><span><i class="bi bi-diagram-3"></i> DOM</span><span><i class="bi bi-git"></i> Git</span><span><i class="bi bi-github"></i> GitHub</span><span><i class="bi bi-phone"></i> Responsive</span><span><i class="bi bi-hdd-network"></i> Hosting</span><span><i class="bi bi-filetype-html"></i> HTML5</span><span><i class="bi bi-filetype-css"></i> CSS3</span><span><i class="bi bi-bootstrap"></i> Bootstrap 5</span><span><i class="bi bi-filetype-js"></i> JavaScript</span><span><i class="bi bi-diagram-3"></i> DOM</span><span><i class="bi bi-git"></i> Git</span><span><i class="bi bi-github"></i> GitHub</span><span><i class="bi bi-phone"></i> Responsive</span><span><i class="bi bi-hdd-network"></i> Hosting</span></div></div>
+  </main>
+
+  <footer class="pie">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+      <span><span class="mono">&lt;DevJourney/&gt;</span> · Desarrollo Web I · Universidad del Valle · <span id="anio">2026</span></span>
+      <span>Hecho con HTML, CSS, Bootstrap y JavaScript · Publicado con GitHub Pages</span>
+    </div>
+  </footer>
+
+  <button class="btn-icono subir" type="button" aria-label="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- Datos de cada estudiante (para calcular las estadísticas) -->
+  <script src="estudiante1/js/datos.js"></script>
+  <script src="estudiante2/js/datos.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
