@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Saylor | Strategy, su proyecto principal</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="vendor/fuentes.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-pagina="strategy">
+  <div id="barra-progreso"></div>
+
+  <nav class="navbar navbar-expand-xl navbar-perfil fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><span class="marca-icono"><i class="bi bi-currency-bitcoin"></i></span>M. Saylor</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-1">
+          <li class="nav-item"><a class="nav-link" data-link="inicio" href="index.html">Datos y contacto</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="perfil" href="perfil.html">Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="experiencia" href="experiencia.html">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="formacion" href="formacion.html">Formación</a></li>
+          <li class="nav-item"><a class="nav-link nav-strategy" data-link="strategy" href="strategy.html"><i class="bi bi-currency-bitcoin"></i> Strategy</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="referencias" href="referencias.html">Referencias</a></li>
+          <li class="nav-item ms-xl-2"><button id="btn-tema" class="btn-tema" title="Cambiar a tema claro"><i class="bi bi-sun"></i></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO DE STRATEGY ===== -->
+  <header class="hero-strategy">
+    <div class="container position-relative">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="chip"><i class="bi bi-graph-up"></i> Nasdaq: MSTR</span>
+            <span class="chip chip-neutro">Fundada en 1989</span>
+            <span class="chip chip-neutro">Tysons Corner, Virginia</span>
+          </div>
+          <h1 class="titulo-strategy">Strategy<span class="texto-degradado">.</span></h1>
+          <p class="lead mt-3 mb-4" style="max-width: 600px;">
+            La empresa que Michael Saylor cofundó como <strong>MicroStrategy</strong> y que hoy dirige como presidente ejecutivo.
+            Desde 2020 es una <strong>compañía de tesorería en bitcoin</strong>: recauda capital en los mercados financieros
+            y lo usa para comprar y guardar bitcoin a largo plazo.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#calculadora" class="btn btn-naranja"><i class="bi bi-calculator me-1"></i> Calcular su tesorería</a>
+            <a href="#como-funciona" class="btn btn-contorno">¿Cómo funciona?</a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <!-- Tarjeta principal: cifra en vivo de la tesorería -->
+          <div class="panel tarjeta-brillo tarjeta-tesoreria">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="etiqueta">Tesorería</span>
+              <span class="estado"><span class="punto"></span>Al 1 de noviembre de 2026</span>
+            </div>
+            <div class="tesoreria-numero"><span class="contador" data-meta="849327" data-formato="miles">0</span> <small>BTC</small></div>
+            <p class="texto-suave mb-4">bitcoins en poder de la empresa</p>
+
+            <div class="mb-2 d-flex justify-content-between small"><span>Del límite de 21 millones de BTC</span><strong id="porcentaje-suministro">—</strong></div>
+            <div class="progress barra-suministro mb-4"><div class="progress-bar" id="barra-suministro"></div></div>
+
+            <div class="row g-3">
+              <div class="col-6"><div class="mini-dato"><span class="texto-suave small">Costo total</span><strong>≈ 64 080 M USD</strong></div></div>
+              <div class="col-6"><div class="mini-dato"><span class="texto-suave small">Precio promedio</span><strong>≈ 75 451 USD</strong></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CÓMO FUNCIONA (3 pasos) ===== -->
+  <section id="como-funciona">
+    <div class="container">
+      <div class="text-center mb-5 revelar">
+        <span class="etiqueta">Modelo de negocio</span>
+        <h2 class="mt-2">¿Cómo funciona una tesorería en bitcoin?</h2>
+        <p class="texto-suave mx-auto" style="max-width: 640px;">Strategy sigue teniendo su negocio de software de análisis empresarial, pero su actividad principal es un ciclo de tres pasos.</p>
+      </div>
+      <div class="row g-4 pasos">
+        <div class="col-lg-4 revelar">
+          <div class="panel tarjeta-brillo paso h-100">
+            <span class="paso-num">1</span>
+            <span class="cifra-icono mb-3"><i class="bi bi-bank"></i></span>
+            <h3 class="h5">Recauda capital</h3>
+            <p class="texto-suave mb-0">Vende acciones comunes (MSTR), acciones preferentes y bonos convertibles a inversionistas.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 revelar">
+          <div class="panel tarjeta-brillo paso h-100">
+            <span class="paso-num">2</span>
+            <span class="cifra-icono mb-3"><i class="bi bi-currency-bitcoin"></i></span>
+            <h3 class="h5">Compra bitcoin</h3>
+            <p class="texto-suave mb-0">Usa ese dinero para comprar bitcoin casi todas las semanas, y lo informa a la SEC.</p>
+          </div>
+        </div>
+        <div class="col-lg-4 revelar">
+          <div class="panel tarjeta-brillo paso h-100">
+            <span class="paso-num">3</span>
+            <span class="cifra-icono mb-3"><i class="bi bi-safe2"></i></span>
+            <h3 class="h5">Lo mantiene a largo plazo</h3>
+            <p class="texto-suave mb-0">Guarda el bitcoin como reserva y busca que cada acción represente cada vez más BTC (lo que llama <em>BTC Yield</em>).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GRÁFICO DE CRECIMIENTO (barras creadas con JS) + TABLA ===== -->
+  <section class="pt-0">
+    <div class="container">
+      <div class="panel p-4 p-md-5 revelar">
+        <div class="row g-5">
+          <div class="col-lg-8">
+            <span class="etiqueta">Crecimiento</span>
+            <h2 class="h3 mt-2 mb-1">Bitcoin acumulado, año por año</h2>
+            <p class="texto-suave small mb-4">Pasa el mouse sobre una barra para ver el dato exacto. Las barras se crean con JavaScript.</p>
+            <div class="grafico" id="grafico-btc" aria-label="Gráfico de barras de bitcoin acumulado por Strategy"></div>
+            <p class="grafico-info texto-suave small mt-3 mb-0" id="grafico-info">De 0 a casi 850 mil BTC en seis años.</p>
+          </div>
+          <div class="col-lg-4">
+            <span class="etiqueta">Datos</span>
+            <h3 class="h5 mt-2 mb-3">Tenencias al cierre</h3>
+            <table class="table tabla-datos table-sm mb-0" id="tabla-btc">
+              <thead><tr><th>Fecha</th><th class="text-end">BTC</th></tr></thead>
+              <tbody>
+                <tr data-btc="21454"><td>Ago 2020 (1.ª compra)</td><td class="text-end">21 454</td></tr>
+                <tr data-btc="70470"><td>Dic 2020</td><td class="text-end">70 470</td></tr>
+                <tr data-btc="124391"><td>Dic 2021</td><td class="text-end">124 391</td></tr>
+                <tr data-btc="132500"><td>Dic 2022</td><td class="text-end">132 500</td></tr>
+                <tr data-btc="189150"><td>Dic 2023</td><td class="text-end">189 150</td></tr>
+                <tr data-btc="446400"><td>Dic 2024</td><td class="text-end">446 400</td></tr>
+                <tr data-btc="649870"><td>Nov 2025</td><td class="text-end">649 870</td></tr>
+                <tr data-btc="849327"><td>Nov 2026</td><td class="text-end">849 327</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INSTRUMENTOS FINANCIEROS (pestañas de Bootstrap) ===== -->
+  <section class="pt-0">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5 revelar">
+          <span class="etiqueta">Instrumentos</span>
+          <h2 class="mt-2">¿Con qué se financia?</h2>
+          <p class="texto-suave">Además de sus acciones comunes, desde 2025 Strategy emite <strong>acciones preferentes</strong>: pagan un dividendo fijo o variable y cobran antes que las acciones comunes, pero casi no tienen derecho a voto.</p>
+          <h3 class="h6 mt-4 mb-3 texto-suave">Orden de prioridad de pago</h3>
+          <!-- Escalera de prioridad: se resalta el escalón según la pestaña elegida -->
+          <ol class="escalera" id="escalera">
+            <li data-instrumento="deuda">Bonos convertibles (deuda)</li>
+            <li data-instrumento="strf">STRF · Strife</li>
+            <li data-instrumento="strc">STRC · Stretch</li>
+            <li data-instrumento="strk">STRK · Strike</li>
+            <li data-instrumento="strd">STRD · Stride</li>
+            <li data-instrumento="mstr">MSTR · acción común</li>
+          </ol>
+        </div>
+        <div class="col-lg-7 revelar">
+          <div class="panel p-4">
+            <ul class="nav nav-pills pestanas mb-4" id="pestanas" role="tablist">
+              <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#t-mstr" data-instrumento="mstr" type="button">MSTR</button></li>
+              <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#t-strf" data-instrumento="strf" type="button">STRF</button></li>
+              <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#t-strc" data-instrumento="strc" type="button">STRC</button></li>
+              <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#t-strk" data-instrumento="strk" type="button">STRK</button></li>
+              <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#t-strd" data-instrumento="strd" type="button">STRD</button></li>
+            </ul>
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="t-mstr">
+                <h3 class="h4">Acción común <span class="texto-naranja">MSTR</span></h3>
+                <p class="texto-suave">Representa la propiedad de la empresa. Cotiza en el Nasdaq y su precio suele moverse como una versión apalancada del precio de bitcoin.</p>
+                <dl class="ficha"><dt>Dividendo</dt><dd>No paga</dd><dt>Prioridad</dt><dd>La última</dd><dt>Voto</dt><dd>Sí</dd></dl>
+              </div>
+              <div class="tab-pane fade" id="t-strf">
+                <h3 class="h4">Strife <span class="texto-naranja">STRF</span></h3>
+                <p class="texto-suave">La preferente más segura del grupo. Lanzada en marzo de 2025 para inversionistas que buscan ingresos estables.</p>
+                <dl class="ficha"><dt>Dividendo</dt><dd>10 % anual, trimestral, acumulativo</dd><dt>Prioridad</dt><dd>La más alta entre preferentes</dd><dt>Valor nominal</dt><dd>100 USD</dd></dl>
+              </div>
+              <div class="tab-pane fade" id="t-strc">
+                <h3 class="h4">Stretch <span class="texto-naranja">STRC</span></h3>
+                <p class="texto-suave">Lanzada en julio de 2025. Su dividendo cambia cada mes, en pasos de hasta 0,25 %, para mantener el precio cerca de 100 USD.</p>
+                <dl class="ficha"><dt>Dividendo</dt><dd>Variable, mensual, acumulativo</dd><dt>Prioridad</dt><dd>Segunda entre preferentes</dd><dt>Valor nominal</dt><dd>100 USD</dd></dl>
+              </div>
+              <div class="tab-pane fade" id="t-strk">
+                <h3 class="h4">Strike <span class="texto-naranja">STRK</span></h3>
+                <p class="texto-suave">La primera preferente (enero de 2025) y la única convertible: cada acción STRK puede cambiarse por 0,1 acciones MSTR.</p>
+                <dl class="ficha"><dt>Dividendo</dt><dd>8 % anual, trimestral, acumulativo</dd><dt>Prioridad</dt><dd>Tercera entre preferentes</dd><dt>Valor nominal</dt><dd>100 USD</dd></dl>
+              </div>
+              <div class="tab-pane fade" id="t-strd">
+                <h3 class="h4">Stride <span class="texto-naranja">STRD</span></h3>
+                <p class="texto-suave">Lanzada en junio de 2025. Es la de mayor riesgo: si no se paga un dividendo, se pierde.</p>
+                <dl class="ficha"><dt>Dividendo</dt><dd>10 % anual, trimestral, no acumulativo</dd><dt>Prioridad</dt><dd>La más baja entre preferentes</dd><dt>Valor nominal</dt><dd>100 USD</dd></dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CALCULADORA DE TESORERÍA ===== -->
+  <section id="calculadora" class="pt-0">
+    <div class="container">
+      <div class="panel calculadora tarjeta-brillo revelar">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5">
+            <span class="etiqueta">Calculadora</span>
+            <h2 class="h3 mt-2">¿Cuánto vale su bitcoin?</h2>
+            <p class="texto-suave">Mueve el control o escribe un precio de bitcoin y mira cuánto valdría la tesorería de Strategy y si estaría en ganancia o pérdida frente a lo que pagó.</p>
+            <label for="precio-btc" class="form-label mt-2">Precio de 1 BTC (USD)</label>
+            <input type="number" id="precio-btc" class="form-control mb-3" value="80000" min="1000" step="1000">
+            <input type="range" id="rango-btc" class="form-range" min="20000" max="250000" step="1000" value="80000">
+            <div class="d-flex justify-content-between small texto-suave"><span>20 000</span><span>250 000</span></div>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-3">
+              <div class="col-sm-6"><div class="resultado"><span class="texto-suave small">Valor de la tesorería</span><strong id="r-valor">—</strong></div></div>
+              <div class="col-sm-6"><div class="resultado"><span class="texto-suave small">Costo de compra</span><strong>≈ 64,08 mil M USD</strong></div></div>
+              <div class="col-12"><div class="resultado resultado-grande" id="caja-resultado"><span class="texto-suave small">Ganancia o pérdida no realizada</span><strong id="r-ganancia">—</strong><span class="small" id="r-mensaje"></span></div></div>
+            </div>
+            <p class="small texto-suave mt-3 mb-0">Cálculo simplificado con 849 327 BTC y un costo de ≈ 64 080 millones de USD. No incluye deuda ni dividendos.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIDERAZGO + HITOS ===== -->
+  <section class="pt-0">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5 revelar">
+          <span class="etiqueta">Liderazgo</span>
+          <h2 class="h3 mt-2 mb-4">Quién la dirige</h2>
+          <div class="panel tarjeta-brillo lider mb-3">
+            <div class="lider-foto avatar-grande">MS</div>
+            <div><h3 class="h5 mb-0">Michael Saylor</h3><p class="texto-suave small mb-2">Cofundador y presidente ejecutivo</p><span class="chip">Estrategia bitcoin y capital</span></div>
+          </div>
+          <div class="panel tarjeta-brillo lider">
+            <div class="lider-foto avatar-grande">PL</div>
+            <div><h3 class="h5 mb-0">Phong Le</h3><p class="texto-suave small mb-2">Presidente y CEO desde 2022</p><span class="chip chip-neutro">Operación de la empresa</span></div>
+          </div>
+        </div>
+        <div class="col-lg-7 revelar">
+          <span class="etiqueta">Historia</span>
+          <h2 class="h3 mt-2 mb-4">De MicroStrategy a Strategy</h2>
+          <div class="hitos-strategy">
+            <div class="hs"><span>1989</span><p>Saylor y Sanju Bansal fundan <strong>MicroStrategy</strong>, empresa de software de inteligencia de negocios.</p></div>
+            <div class="hs"><span>1998</span><p>Sale a bolsa en el Nasdaq con el símbolo <strong>MSTR</strong>.</p></div>
+            <div class="hs destacado"><span>Ago 2020</span><p>Primera compra: <strong>21 454 BTC</strong>. Bitcoin pasa a ser su principal activo de reserva.</p></div>
+            <div class="hs"><span>Ago 2022</span><p>Saylor deja de ser CEO y pasa a <strong>presidente ejecutivo</strong>; Phong Le asume como CEO.</p></div>
+            <div class="hs"><span>2025</span><p>Cambia su nombre a <strong>Strategy</strong> y lanza sus acciones preferentes STRK, STRF, STRD y STRC.</p></div>
+            <div class="hs destacado"><span>Nov 2026</span><p>Llega a <strong>849 327 BTC</strong>, más del 4 % de todos los bitcoins que existirán.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DEBATE: VISIÓN Y CRÍTICAS ===== -->
+  <section class="pt-0">
+    <div class="container">
+      <div class="revelar">
+        <span class="etiqueta">Debate</span>
+        <h2 class="h3 mt-2 mb-4">Lo que dicen defensores y críticos</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 revelar">
+          <div class="panel p-4 h-100 debate debate-favor">
+            <h3 class="h5"><i class="bi bi-hand-thumbs-up me-2"></i>Argumentos a favor</h3>
+            <ul class="texto-suave mb-0">
+              <li>Bitcoin tiene un límite de 21 millones de unidades, por lo que sus defensores lo ven como reserva de valor.</li>
+              <li>La acción MSTR da exposición a bitcoin desde un mercado de valores regulado.</li>
+              <li>Las preferentes atraen a inversionistas que buscan ingresos, no solo a quienes apuestan por bitcoin.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-md-6 revelar">
+          <div class="panel p-4 h-100 debate debate-contra">
+            <h3 class="h5"><i class="bi bi-exclamation-triangle me-2"></i>Riesgos señalados</h3>
+            <ul class="texto-suave mb-0">
+              <li>Si el precio de bitcoin cae, el valor de la empresa cae todavía más.</li>
+              <li>Emitir acciones nuevas diluye a los accionistas existentes.</li>
+              <li>Los dividendos de las preferentes suman más de 1 200 millones de USD al año en obligaciones.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>Sitio académico no oficial · Programación Web · Univalle · <span id="anio"></span></span>
+      <span>Elaborado por Dariel Isaias Medero Diaz</span>
+    </div>
+  </footer>
+
+  <button id="btn-subir" title="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

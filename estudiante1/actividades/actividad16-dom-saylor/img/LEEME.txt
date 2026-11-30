@@ -1,0 +1,8 @@
+Coloca aquí las fotografías con estos nombres exactos:
+
+  saylor.jpg    -> foto principal (index.html). Mejor cuadrada, mínimo 600x600.
+  saylor-2.jpg  -> foto vertical para perfil.html (proporción 4:5).
+  mit.jpg       -> foto horizontal del campus del MIT para formacion.html.
+
+Si falta alguna, el sitio muestra automáticamente un recuadro con iniciales.
+Fuente sugerida con licencia libre: Wikimedia Commons (anota la licencia y el autor en tu informe).

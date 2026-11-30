@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Saylor | Datos personales y contacto</title>
+  <meta name="description" content="Perfil profesional de Michael J. Saylor: datos personales, fotografía y contacto.">
+  <!-- Bootstrap 5, iconos y tipografías -->
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="vendor/fuentes.css">
+  <!-- CSS propio (archivo separado) -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-pagina="inicio">
+  <div id="barra-progreso"></div>
+
+  <!-- ===== MENÚ DE NAVEGACIÓN (Bootstrap navbar) ===== -->
+  <nav class="navbar navbar-expand-xl navbar-perfil fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><span class="marca-icono"><i class="bi bi-currency-bitcoin"></i></span>M. Saylor</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-1">
+          <li class="nav-item"><a class="nav-link" data-link="inicio" href="index.html">Datos y contacto</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="perfil" href="perfil.html">Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="experiencia" href="experiencia.html">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="formacion" href="formacion.html">Formación</a></li>
+          <li class="nav-item"><a class="nav-link nav-strategy" data-link="strategy" href="strategy.html"><i class="bi bi-currency-bitcoin"></i> Strategy</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="referencias" href="referencias.html">Referencias</a></li>
+          <li class="nav-item ms-xl-2"><button id="btn-tema" class="btn-tema" title="Cambiar a tema claro"><i class="bi bi-sun"></i></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO: FOTOGRAFÍA Y PRESENTACIÓN ===== -->
+  <header class="hero-inicio">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 order-2 order-lg-1">
+          <span class="etiqueta">Perfil profesional</span>
+          <h1 class="mt-3 mb-3">Michael J.<br>Saylor</h1>
+          <p class="fs-4 mb-4">
+            <span class="texto-suave">Es</span>
+            <span id="rol" class="rol-rotativo">empresario</span>
+          </p>
+          <p class="lead texto-suave mb-4" style="max-width: 580px;">
+            Empresario, inventor y autor estadounidense. Cofundó MicroStrategy en 1989 —hoy <strong>Strategy</strong>—
+            y la convirtió en la empresa pública con más bitcoin en su tesorería.
+          </p>
+          <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+            <a href="experiencia.html" class="btn btn-naranja">Ver trayectoria <i class="bi bi-arrow-right ms-1"></i></a>
+            <a href="#contacto" class="btn btn-contorno"><i class="bi bi-envelope me-1"></i> Contacto</a>
+          </div>
+        </div>
+        <div class="col-lg-5 order-1 order-lg-2">
+          <div class="orbita">
+            <!-- Fotografía: coloca la imagen en img/saylor.jpg -->
+            <div class="foto-marco foto-perfil" data-iniciales="MS">
+              <img id="foto-principal" src="img/saylor.jpg" alt="Fotografía de Michael Saylor">
+            </div>
+            <span class="chip-flotante chip-a"><i class="bi bi-mortarboard-fill"></i>MIT 1987</span>
+            <span class="chip-flotante chip-b"><i class="bi bi-currency-bitcoin"></i>Strategy · MSTR</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CIFRAS (los números se animan con JS) ===== -->
+  <section class="pt-0">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-6 col-lg-3 revelar">
+          <div class="panel cifra tarjeta-brillo h-100">
+            <div class="cifra-top"><span class="cifra-icono"><i class="bi bi-building"></i></span><span class="chip">Fundación</span></div>
+            <div class="numero contador" data-meta="1989">0</div>
+            <p class="texto-suave mb-0 mt-2">Año en que cofundó MicroStrategy</p>
+            <div class="cifra-linea"><span data-llenado="100"></span></div>
+            <i class="bi bi-building cifra-fondo"></i>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 revelar">
+          <div class="panel cifra tarjeta-brillo h-100">
+            <div class="cifra-top"><span class="cifra-icono"><i class="bi bi-currency-bitcoin"></i></span><span class="chip">+4 % del total</span></div>
+            <div class="numero contador" data-meta="849327" data-formato="miles">0</div>
+            <p class="texto-suave mb-0 mt-2">BTC en la tesorería de Strategy (al 01/11/2026)</p>
+            <div class="cifra-linea"><span data-llenado="40"></span></div>
+            <i class="bi bi-currency-bitcoin cifra-fondo"></i>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 revelar">
+          <div class="panel cifra tarjeta-brillo h-100">
+            <div class="cifra-top"><span class="cifra-icono"><i class="bi bi-lightbulb"></i></span><span class="chip">Dato 2016</span></div>
+            <div class="numero contador" data-meta="31">0</div>
+            <p class="texto-suave mb-0 mt-2">Patentes otorgadas</p>
+            <div class="cifra-linea"><span data-llenado="70"></span></div>
+            <i class="bi bi-lightbulb cifra-fondo"></i>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 revelar">
+          <div class="panel cifra tarjeta-brillo h-100">
+            <div class="cifra-top"><span class="cifra-icono"><i class="bi bi-calendar-heart"></i></span><span class="chip">Calculado con JS</span></div>
+            <div class="numero"><span class="contador" data-meta="61">0</span></div>
+            <p class="texto-suave mb-0 mt-2">Años de edad</p>
+            <div class="cifra-linea"><span data-llenado="61"></span></div>
+            <i class="bi bi-calendar-heart cifra-fondo"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DATOS PERSONALES (tabla) + CONTACTO (lista) ===== -->
+  <section id="datos" class="pt-0">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6 revelar">
+          <div class="panel p-4 p-md-5 h-100 tarjeta-brillo">
+            <span class="etiqueta">Datos personales</span>
+            <h2 class="h3 mt-2 mb-4">Ficha personal</h2>
+            <table class="table tabla-datos">
+              <tbody>
+                <tr><th scope="row">Nombre completo</th><td>Michael J. Saylor</td></tr>
+                <tr><th scope="row">Fecha de nacimiento</th><td id="fecha-nacimiento" data-fecha="1965-02-04">4 de febrero de 1965</td></tr>
+                <tr><th scope="row">Edad</th><td id="edad">—</td></tr>
+                <tr><th scope="row">Lugar de nacimiento</th><td>Lincoln, Nebraska, EE. UU.</td></tr>
+                <tr><th scope="row">Nacionalidad</th><td>Estadounidense</td></tr>
+                <tr><th scope="row">Cargo actual</th><td>Presidente ejecutivo (Executive Chairman) de Strategy</td></tr>
+                <tr><th scope="row">Sede de la empresa</th><td>Tysons Corner, Virginia</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="col-lg-6 revelar">
+          <div class="panel p-4 p-md-5 h-100 tarjeta-brillo">
+            <span class="etiqueta">Contacto</span>
+            <h2 class="h3 mt-2 mb-4">Canales públicos</h2>
+            <div class="list-group list-group-flush lista-contacto">
+              <a href="https://www.michael.com" class="list-group-item">
+                <span class="icono"><i class="bi bi-globe2"></i></span>
+                <span><strong>Sitio personal</strong><br><small class="texto-suave">michael.com</small></span>
+              </a>
+              <a href="https://x.com/saylor" class="list-group-item">
+                <span class="icono"><i class="bi bi-twitter-x"></i></span>
+                <span><strong>X (Twitter)</strong><br><small class="texto-suave">@saylor</small></span>
+              </a>
+              <a href="https://www.strategy.com" class="list-group-item">
+                <span class="icono"><i class="bi bi-building"></i></span>
+                <span><strong>Strategy Inc.</strong><br><small class="texto-suave">strategy.com · Nasdaq: MSTR</small></span>
+              </a>
+              <a href="https://www.saylor.org" class="list-group-item">
+                <span class="icono"><i class="bi bi-book"></i></span>
+                <span><strong>Saylor Academy</strong><br><small class="texto-suave">saylor.org · educación gratuita</small></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FORMULARIO DE CONTACTO ===== -->
+  <section id="contacto" class="pt-0">
+    <div class="container">
+      <div class="panel p-4 p-md-5 revelar">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <span class="etiqueta">Escríbele</span>
+            <h2 class="h3 mt-2">Formulario de contacto</h2>
+            <p class="texto-suave">Formulario de demostración: valida los datos con JavaScript y muestra un mensaje creado dinámicamente. No envía nada.</p>
+            <div id="zona-mensajes"></div>
+          </div>
+          <div class="col-lg-8">
+            <form id="form-contacto" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="nombre" class="form-label">Nombre</label>
+                  <input type="text" id="nombre" class="form-control" placeholder="Tu nombre">
+                </div>
+                <div class="col-md-6">
+                  <label for="correo" class="form-label">Correo electrónico</label>
+                  <input type="email" id="correo" class="form-control" placeholder="tucorreo@ejemplo.com">
+                </div>
+                <div class="col-12">
+                  <label for="asunto" class="form-label">Asunto</label>
+                  <select id="asunto" class="form-select">
+                    <option value="Conferencia">Invitación a conferencia</option>
+                    <option value="Prensa">Prensa / entrevista</option>
+                    <option value="Educación">Saylor Academy</option>
+                    <option value="Otro">Otro</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label for="mensaje" class="form-label">Mensaje</label>
+                  <textarea id="mensaje" class="form-control" rows="4" maxlength="300" placeholder="Escribe tu mensaje..."></textarea>
+                  <div class="form-text texto-suave"><span id="contador-caracteres">0</span>/300 caracteres</div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-naranja">Enviar mensaje <i class="bi bi-send ms-1"></i></button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PIE ===== -->
+  <footer class="pie">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>Sitio académico no oficial · Programación Web · Univalle · <span id="anio"></span></span>
+      <span>Elaborado por Dariel Isaias Medero Diaz</span>
+    </div>
+  </footer>
+
+  <button id="btn-subir" title="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <!-- JS propio (archivo separado) -->
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CriptoExplorer | Selectores del DOM</title>
+  <style>
+    :root {
+      --fondo: #0b0d12; --panel: #141821; --panel2: #1b2130; --borde: #262d3d;
+      --texto: #e7e9ee; --suave: #8b93a7; --naranja: #f7931a; --verde: #16c784;
+      --rojo: #ea3943; --azul: #5b8cff; --hype: #50e3c2;
+    }
+    body.claro {
+      --fondo: #f3f5f9; --panel: #ffffff; --panel2: #eef1f6; --borde: #d9dee8;
+      --texto: #151a24; --suave: #5d6578;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; background: var(--fondo);
+           color: var(--texto); transition: background .4s, color .4s; }
+
+    /* ---------- Encabezado ---------- */
+    .hero { padding: 36px 24px 28px; text-align: center;
+            background: radial-gradient(circle at 20% 0%, rgba(247,147,26,.25), transparent 45%),
+                        radial-gradient(circle at 85% 10%, rgba(80,227,194,.18), transparent 40%), var(--panel);
+            border-bottom: 1px solid var(--borde); }
+    .hero h1 { margin: 0; font-size: 40px; letter-spacing: -1px; }
+    .hero h1 span { color: var(--naranja); }
+    .hero p { color: var(--suave); margin: 8px 0 18px; }
+    .stats { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .stat { background: var(--panel2); border: 1px solid var(--borde); border-radius: 12px; padding: 10px 18px; min-width: 150px; }
+    .stat b { display: block; font-size: 24px; color: var(--naranja); font-variant-numeric: tabular-nums; }
+    .stat small { color: var(--suave); }
+    #btnTema { margin-top: 16px; }
+
+    /* ---------- Ticker ---------- */
+    .ticker { overflow: hidden; white-space: nowrap; background: #000; border-bottom: 1px solid var(--borde); }
+    .ticker-pista { display: inline-block; padding: 9px 0; animation: desliza 40s linear infinite; }
+    .tick { margin: 0 22px; font-family: Consolas, monospace; font-size: 14px; color: #ddd; }
+    .tick b { color: var(--naranja); margin-right: 6px; }
+    @keyframes desliza { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ---------- Índice ---------- */
+    #indice { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+              padding: 10px; background: color-mix(in srgb, var(--fondo) 85%, transparent); backdrop-filter: blur(8px);
+              border-bottom: 1px solid var(--borde); }
+    #indice a { color: var(--texto); text-decoration: none; padding: 6px 14px; border-radius: 99px;
+                border: 1px solid var(--borde); font-size: 14px; }
+    #indice a:hover { border-color: var(--naranja); color: var(--naranja); }
+
+    main { max-width: 1100px; margin: auto; padding: 10px 18px 40px; }
+    section { margin-top: 34px; }
+    h2 { font-size: 26px; margin: 0 0 4px; }
+    .sub { color: var(--suave); margin: 0 0 16px; }
+
+    /* ---------- Controles ---------- */
+    .controles { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+    button { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--borde);
+             background: var(--panel2); color: var(--texto); cursor: pointer; transition: .2s; }
+    button:hover { border-color: var(--naranja); transform: translateY(-1px); }
+    .principal { background: var(--naranja); color: #111; border-color: var(--naranja); }
+    .chip.activo { background: var(--naranja); color: #111; border-color: var(--naranja); }
+    input[type=text] { font: inherit; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--borde);
+                       background: var(--panel); color: var(--texto); min-width: 220px; }
+
+    /* ---------- Tarjetas ---------- */
+    .grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .moneda { position: relative; background: var(--panel); border: 1px solid var(--borde); border-radius: 16px;
+              padding: 16px; cursor: pointer; transition: transform .35s, opacity .35s, box-shadow .35s, border-color .35s; }
+    .moneda:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    .cabeza { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800;
+            color: #fff; font-size: 15px; flex: none; }
+    .cabeza h3 { margin: 0; font-size: 17px; }
+    .cabeza small { color: var(--suave); }
+    .etiqueta { display: inline-block; margin-top: 10px; font-size: 12px; padding: 3px 9px; border-radius: 99px;
+                background: var(--panel2); color: var(--suave); border: 1px solid var(--borde); }
+    .precio { display: block; margin-top: 10px; font-size: 22px; font-weight: 700; font-family: Consolas, monospace;
+              border-radius: 6px; padding: 2px 4px; margin-left: -4px; }
+    .variacion { font-size: 13px; font-weight: 700; }
+    .variacion.positiva { color: var(--verde); }
+    .variacion.negativa { color: var(--rojo); }
+    .spark { width: 100%; height: 42px; margin-top: 6px; }
+    .spark polyline { fill: none; stroke-width: 2; }
+    .flash-verde { animation: flashV .8s; }
+    .flash-rojo  { animation: flashR .8s; }
+    @keyframes flashV { 0% { background: rgba(22,199,132,.45); } 100% { background: transparent; } }
+    @keyframes flashR { 0% { background: rgba(234,57,67,.45); } 100% { background: transparent; } }
+    .resaltado { border-color: var(--naranja); box-shadow: 0 0 0 2px var(--naranja), 0 0 28px rgba(247,147,26,.45); }
+    .atenuado { opacity: .25; transform: scale(.96); }
+    .oculto { display: none; }
+    .destacada { border-color: var(--hype); box-shadow: 0 0 24px rgba(80,227,194,.25); }
+    .destacada::after { content: "NUEVA"; position: absolute; top: 12px; right: 12px; font-size: 11px; font-weight: 800;
+                        background: var(--hype); color: #062; padding: 3px 8px; border-radius: 99px; }
+    .entrada { animation: aparece .6s ease-out; }
+    @keyframes aparece { from { opacity: 0; transform: scale(.7) rotate(-4deg); } to { opacity: 1; transform: none; } }
+
+    /* ---------- Modal ---------- */
+    #modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; place-items: center; z-index: 20; }
+    #modal.abierto { display: grid; }
+    .modal-caja { background: var(--panel); border: 1px solid var(--borde); border-radius: 18px; padding: 24px;
+                  width: min(420px, 92vw); animation: aparece .3s; }
+    .modal-caja h3 { margin: 0 0 6px; font-size: 24px; }
+    .modal-caja p { color: var(--suave); line-height: 1.5; }
+
+    /* ---------- Tabla ---------- */
+    table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 14px; overflow: hidden;
+            border: 1px solid var(--borde); }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--borde); }
+    th { background: var(--panel2); cursor: pointer; user-select: none; }
+    th:hover { color: var(--naranja); }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--panel2) 50%, transparent); }
+    tr.fila-pow td:first-child { border-left: 4px solid var(--naranja); }
+    tr.fila-pos td:first-child { border-left: 4px solid var(--azul); }
+
+    /* ---------- Línea de tiempo ---------- */
+    #listaDatos { list-style: none; padding: 0; margin: 0 0 14px; border-left: 3px solid var(--borde); }
+    #listaDatos li { position: relative; padding: 10px 16px 10px 26px; margin: 8px 0; background: var(--panel);
+                     border: 1px solid var(--borde); border-radius: 0 12px 12px 0; opacity: .15; transform: translateX(-12px);
+                     transition: opacity .5s, transform .5s; }
+    #listaDatos li::before { content: ""; position: absolute; left: -9px; top: 15px; width: 13px; height: 13px;
+                             border-radius: 50%; background: var(--naranja); }
+    #listaDatos li.visible { opacity: 1; transform: none; }
+    #listaDatos li b { color: var(--naranja); margin-right: 8px; }
+
+    /* ---------- Quiz ---------- */
+    .barra { height: 10px; background: var(--panel2); border-radius: 99px; overflow: hidden; margin-bottom: 14px; }
+    #progreso { height: 100%; width: 0; background: linear-gradient(90deg, var(--naranja), var(--hype)); transition: width .4s; }
+    fieldset { border: 1px solid var(--borde); border-radius: 14px; margin: 0 0 12px; padding: 12px 16px; background: var(--panel); }
+    legend { font-weight: 700; padding: 0 6px; }
+    fieldset label { display: inline-block; margin: 6px 12px 6px 0; padding: 7px 12px; border-radius: 10px;
+                     border: 1px solid var(--borde); cursor: pointer; }
+    label.correcta { border-color: var(--verde); background: rgba(22,199,132,.15); }
+    label.incorrecta { border-color: var(--rojo); background: rgba(234,57,67,.15); }
+    #resultadoQuiz { font-size: 20px; font-weight: 800; }
+    .confeti { position: fixed; top: -10px; width: 9px; height: 14px; z-index: 30; animation: cae 2.4s linear forwards; }
+    @keyframes cae { to { transform: translateY(105vh) rotate(720deg); } }
+
+    /* ---------- Consola de selectores ---------- */
+    #consola { position: fixed; right: 16px; bottom: 16px; width: 360px; max-height: 210px; z-index: 15;
+               background: rgba(5,7,10,.92); border: 1px solid #2c3446; border-radius: 12px; font-family: Consolas, monospace;
+               font-size: 12px; color: #cfd6e4; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+    #consola header { padding: 7px 12px; border-bottom: 1px solid #2c3446; color: var(--hype); font-weight: 700; }
+    #consolaLista { list-style: none; margin: 0; padding: 6px 12px; max-height: 170px; overflow-y: auto; }
+    #consolaLista li { padding: 3px 0; border-bottom: 1px dashed #222a38; }
+    #consolaLista .metodo { color: #ffcb6b; }
+    #consolaLista .cantidad { color: var(--verde); }
+
+    footer { text-align: center; padding: 24px 24px 240px; color: var(--suave); font-size: 13px; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= ENCABEZADO (getElementById) ================= -->
+  <header class="hero">
+    <h1>Cripto<span>Explorer</span></h1>
+    <p>Explora monedas digitales mientras ves en vivo cómo trabajan los selectores del DOM</p>
+    <div class="stats">
+      <div class="stat"><b id="contador">0</b><small>monedas visibles</small></div>
+      <div class="stat"><b id="totalElementos">0</b><small>etiquetas en la página</small></div>
+      <div class="stat"><b id="reloj">--:--:--</b><small>hora local</small></div>
+    </div>
+    <button id="btnTema">☀ Tema claro</button>
+  </header>
+
+  <div class="ticker"><div class="ticker-pista" id="tickerPista"></div></div>
+
+  <nav id="indice"></nav>
+
+  <main>
+    <!-- ================= MONEDAS (getElementsByClassName) ================= -->
+    <section id="seccionMonedas">
+      <h2>Mercado</h2>
+      <p class="sub">Precios simulados que cambian cada 1,5 s (solo demostración, no son precios reales).</p>
+
+      <div class="controles">
+        <button class="chip activo" data-filtro="todas">Todas</button>
+        <button class="chip" data-filtro="pow">Proof of Work</button>
+        <button class="chip" data-filtro="pos">Proof of Stake</button>
+        <input type="text" id="buscador" placeholder="Buscar moneda...">
+        <button class="principal" id="btnAgregar">+ Agregar Avalanche</button>
+      </div>
+
+      <div class="grilla" id="grillaMonedas">
+        <article class="moneda pow" data-nombre="Bitcoin" data-simbolo="BTC" data-precio="98000" data-anio="2009" data-color="#f7931a">
+          <div class="cabeza"><div class="logo">B</div><div><h3>Bitcoin</h3><small>BTC · 2009</small></div></div>
+          <span class="etiqueta">Proof of Work</span><span class="precio"></span><span class="variacion"></span>
+          <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><polyline /></svg>
+        </article>
+        <article class="moneda pow" data-nombre="Litecoin" data-simbolo="LTC" data-precio="90" data-anio="2011" data-color="#345d9d">
+          <div class="cabeza"><div class="logo">L</div><div><h3>Litecoin</h3><small>LTC · 2011</small></div></div>
+          <span class="etiqueta">Proof of Work</span><span class="precio"></span><span class="variacion"></span>
+          <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><polyline /></svg>
+        </article>
+        <article class="moneda pow" data-nombre="Dogecoin" data-simbolo="DOGE" data-precio="0.2" data-anio="2013" data-color="#c2a633">
+          <div class="cabeza"><div class="logo">D</div><div><h3>Dogecoin</h3><small>DOGE · 2013</small></div></div>
+          <span class="etiqueta">Proof of Work</span><span class="precio"></span><span class="variacion"></span>
+          <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><polyline /></svg>
+        </article>
+        <article class="moneda pow" data-nombre="Monero" data-simbolo="XMR" data-precio="300" data-anio="2014" data-color="#ff6600">
+          <div class="cabeza"><div class="logo">M</div><div><h3>Monero</h3><small>XMR · 2014</small></div></div>
+          <span class="etiqueta">Proof of Work</span><span class="precio"></span><span class="variacion"></span>
+          <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><polyline /></svg>
+        </article>
+        <article class="moneda pos" data-nombre="Ethereum" data-simbolo="ETH" data-precio="3500" data-anio="2015" data-color="#627eea">
+          <div class="cabeza"><div class="logo">E</div><div><h3>Ethereum</h3><small>ETH · 2015</small></div></div>
+          <span class="etiqueta">Proof of Stake</span><span class="precio"></span><span class="variacion"></span>
+          <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><polyline /></svg>
+        </article>
+        <article class="moneda pos" data-nombre="Cardano" data-simbolo="ADA" data-precio="0.7" data-anio="2017" data-color="#0033ad">
+          <div class="cabeza"><div class="logo">A</div><div><h3>Cardano</h3><small>ADA · 2017</small></div></div>
+          <span class="etiqueta">Proof of Stake</span><span class="precio"></span><span class="variacion"></span>
+          <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><polyline /></svg>
+        </article>
+        <article class="moneda pos" data-nombre="Solana" data-simbolo="SOL" data-precio="180" data-anio="2020" data-color="#9945ff">
+          <div class="cabeza"><div class="logo">S</div><div><h3>Solana</h3><small>SOL · 2020</small></div></div>
+          <span class="etiqueta">Proof of Stake</span><span class="precio"></span><span class="variacion"></span>
+          <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><polyline /></svg>
+        </article>
+        <article class="moneda pos" data-nombre="Polkadot" data-simbolo="DOT" data-precio="5" data-anio="2020" data-color="#e6007a">
+          <div class="cabeza"><div class="logo">P</div><div><h3>Polkadot</h3><small>DOT · 2020</small></div></div>
+          <span class="etiqueta">Proof of Stake</span><span class="precio"></span><span class="variacion"></span>
+          <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><polyline /></svg>
+        </article>
+        <article class="moneda pos destacada" data-nombre="Hyperliquid" data-simbolo="HYPE" data-precio="35" data-anio="2024" data-color="#50e3c2">
+          <div class="cabeza"><div class="logo">H</div><div><h3>Hyperliquid</h3><small>HYPE · 2024</small></div></div>
+          <span class="etiqueta">Proof of Stake (HyperBFT)</span><span class="precio"></span><span class="variacion"></span>
+          <svg class="spark" viewBox="0 0 100 40" preserveAspectRatio="none"><polyline /></svg>
+        </article>
+      </div>
+    </section>
+
+    <!-- Ventana de detalle (getElementById) -->
+    <div id="modal">
+      <div class="modal-caja">
+        <h3 id="modalTitulo"></h3>
+        <p id="modalTexto"></p>
+        <button class="principal" id="btnCerrar">Cerrar</button>
+      </div>
+    </div>
+
+    <!-- ================= TABLA (getElementsByTagName) ================= -->
+    <section id="seccionTabla">
+      <h2>Tabla comparativa</h2>
+      <p class="sub">Haz clic en un encabezado para ordenar. Las filas se reordenan recorriendo las etiquetas &lt;tr&gt;.</p>
+      <table id="tablaMonedas">
+        <thead><tr><th>Moneda</th><th>Símbolo</th><th>Año</th><th>Consenso</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- ================= LÍNEA DE TIEMPO (getElementsByTagName) ================= -->
+    <section id="seccionDatos">
+      <h2>Línea de tiempo</h2>
+      <p class="sub">Cada &lt;li&gt; aparece en cascada al presionar el botón.</p>
+      <ul id="listaDatos">
+        <li data-anio="2009">Se mina el primer bloque de Bitcoin, el bloque génesis.</li>
+        <li data-anio="2010">Se pagan 10 000 BTC por dos pizzas: el Bitcoin Pizza Day.</li>
+        <li data-anio="2015">Se lanza Ethereum y con él los contratos inteligentes.</li>
+        <li data-anio="2022">Ethereum pasa de Proof of Work a Proof of Stake (The Merge).</li>
+        <li data-anio="2024">Hyperliquid lanza su token HYPE y lo reparte en un airdrop a sus usuarios.</li>
+      </ul>
+      <button class="principal" id="btnRevelar">▶ Revelar línea de tiempo</button>
+    </section>
+
+    <!-- ================= QUIZ (getElementsByName) ================= -->
+    <section id="seccionQuiz">
+      <h2>Quiz cripto</h2>
+      <p class="sub">La barra avanza con cada pregunta respondida.</p>
+      <div class="barra"><div id="progreso"></div></div>
+      <form id="formQuiz">
+        <fieldset>
+          <legend>1. ¿Quién creó Bitcoin?</legend>
+          <label><input type="radio" name="pregunta1" value="vitalik"> Vitalik Buterin</label>
+          <label><input type="radio" name="pregunta1" value="satoshi"> Satoshi Nakamoto</label>
+          <label><input type="radio" name="pregunta1" value="charles"> Charles Hoskinson</label>
+        </fieldset>
+        <fieldset>
+          <legend>2. ¿Cuál es la unidad más pequeña de bitcoin?</legend>
+          <label><input type="radio" name="pregunta2" value="wei"> Wei</label>
+          <label><input type="radio" name="pregunta2" value="satoshi"> Satoshi</label>
+          <label><input type="radio" name="pregunta2" value="gwei"> Gwei</label>
+        </fieldset>
+        <fieldset>
+          <legend>3. ¿Qué monedas usan Proof of Stake? (marca todas)</legend>
+          <label><input type="checkbox" name="stake" value="ethereum"> Ethereum</label>
+          <label><input type="checkbox" name="stake" value="bitcoin"> Bitcoin</label>
+          <label><input type="checkbox" name="stake" value="hyperliquid"> Hyperliquid</label>
+          <label><input type="checkbox" name="stake" value="dogecoin"> Dogecoin</label>
+          <label><input type="checkbox" name="stake" value="solana"> Solana</label>
+        </fieldset>
+        <button type="button" class="principal" id="btnRevisar">Revisar respuestas</button>
+        <p id="resultadoQuiz"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Consola que registra cada selector usado -->
+  <aside id="consola">
+    <header>&gt;_ Consola de selectores</header>
+    <ul id="consolaLista"></ul>
+  </aside>
+
+  <footer>Programación Web · Dariel Isaias Medero Diaz · Universidad del Valle</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
