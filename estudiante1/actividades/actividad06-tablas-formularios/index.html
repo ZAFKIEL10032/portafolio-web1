@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--tablas, table, tr (filas) td (celdas)-->
+    <h2>Ejemplo tablas y formularios</h2>
+    <table border = "1">
+        <!--crear filas-->
+        <tr>
+            <td colspan = "3">A</td>
+        </tr>
+        <tr>
+            <td rowspan = "2">D</td>
+            <td>E</td>
+            <td>F</td>
+        </tr>
+        <tr>
+            <td>G</td>
+            <td>H</td>
+        </tr>
+    </table>
+    <!---->
+    <table>
+        <!--Formulario-->
+        <!--action: Define donde se envia la informacion-->
+        <!--method: define que metodo utiliza para enviar la informacion(get, post, put, patch, delete) -->
+        <form action="../../../../Working%20files/Dariel%20Isaias%20Medero%20Diaz/U2%20-%20PRACTICA%20TABLE%20-%20FORMS/registrar.php" method="post">
+            <label for = "">Registro</label><br>
+            <input type = "text"><br>
+            <label type = "text">Hoja de vida</label><br>
+            <textarea name = "" id=""></textarea><br>
+            <label for = "">Universidad</label><br>
+            <select name = "" id = "">
+                <option value="">Univalle</option>
+                <option value="">U. Evangelica</option>
+                <option value="">UPSA</option>
+            </select><br><br>
+            
+            <!--Tipos de INPUTS-->
+            <label for="">Digite su contraseña:</label><br>
+            <input type="password"><br>
+            <label for="">Escriba su correo:</label><br>
+            <input type="email"><br>
+            <input type="reset" value="Nuevo registro">
+            <input type="submit" value="Enviar datos"><br>
+
+
+        </form>
+    </table>
+
+</body>
+</html>

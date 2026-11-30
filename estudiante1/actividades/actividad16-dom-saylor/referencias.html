@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Saylor | Referencias laborales</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="vendor/fuentes.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-pagina="referencias">
+  <div id="barra-progreso"></div>
+
+  <nav class="navbar navbar-expand-xl navbar-perfil fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><span class="marca-icono"><i class="bi bi-currency-bitcoin"></i></span>M. Saylor</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-1">
+          <li class="nav-item"><a class="nav-link" data-link="inicio" href="index.html">Datos y contacto</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="perfil" href="perfil.html">Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="experiencia" href="experiencia.html">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="formacion" href="formacion.html">Formación</a></li>
+          <li class="nav-item"><a class="nav-link nav-strategy" data-link="strategy" href="strategy.html"><i class="bi bi-currency-bitcoin"></i> Strategy</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="referencias" href="referencias.html">Referencias</a></li>
+          <li class="nav-item ms-xl-2"><button id="btn-tema" class="btn-tema" title="Cambiar a tema claro"><i class="bi bi-sun"></i></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="cabecera-pagina">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-8">
+          <span class="etiqueta">Referencias laborales</span>
+          <h1 class="mt-3">Personas e instituciones que respaldan su trayectoria</h1>
+        </div>
+        <div class="col-lg-4">
+          <div class="aviso small">
+            <i class="bi bi-info-circle-fill texto-naranja me-1"></i>
+            Referencias institucionales verificables. No se incluyen testimonios inventados ni datos privados: el contacto es siempre por canales públicos.
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== TABLA DE REFERENCIAS ===== -->
+  <section>
+    <div class="container">
+      <div class="panel p-3 p-md-4 revelar">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3 px-2">
+          <h2 class="h4 mb-0">Contactos de referencia</h2>
+          <input type="search" id="buscar-ref" class="form-control" style="max-width: 280px;" placeholder="Buscar referencia...">
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover tabla-referencias mb-0">
+            <thead>
+              <tr><th>Referencia</th><th>Relación laboral</th><th>Canal de contacto</th><th></th></tr>
+            </thead>
+            <tbody id="cuerpo-referencias">
+              <tr>
+                <td><div class="d-flex align-items-center gap-3"><span class="avatar-ref">PL</span><div><strong>Phong Le</strong><br><small class="texto-suave">Presidente y CEO · Strategy</small></div></div></td>
+                <td>Lo sucedió como CEO en 2022; trabajan juntos en la dirección de Strategy.</td>
+                <td>Vía Strategy · <span class="texto-suave">strategy.com</span></td>
+                <!-- [DOM 5 · forma 1] evento como atributo HTML (onclick en línea) -->
+                <td class="text-end"><button class="btn btn-copiar" data-contacto="https://www.strategy.com" onclick="copiarContacto(this)"><i class="bi bi-clipboard"></i> Copiar</button></td>
+              </tr>
+              <tr>
+                <td><div class="d-flex align-items-center gap-3"><span class="avatar-ref">SB</span><div><strong>Sanju Bansal</strong><br><small class="texto-suave">Cofundador · MicroStrategy</small></div></div></td>
+                <td>Compañero del MIT y socio fundador de MicroStrategy en 1989.</td>
+                <td>Vía Strategy · <span class="texto-suave">strategy.com</span></td>
+                <td class="text-end"><button class="btn btn-copiar" data-contacto="https://www.strategy.com" onclick="copiarContacto(this)"><i class="bi bi-clipboard"></i> Copiar</button></td>
+              </tr>
+              <tr>
+                <td><div class="d-flex align-items-center gap-3"><span class="avatar-ref"><i class="bi bi-building"></i></span><div><strong>Strategy Inc.</strong><br><small class="texto-suave">Relaciones con inversionistas</small></div></div></td>
+                <td>Empresa que fundó y que preside desde 1989.</td>
+                <td><span class="texto-suave">strategy.com</span></td>
+                <td class="text-end"><button class="btn btn-copiar" data-contacto="https://www.strategy.com" onclick="copiarContacto(this)"><i class="bi bi-clipboard"></i> Copiar</button></td>
+              </tr>
+              <tr>
+                <td><div class="d-flex align-items-center gap-3"><span class="avatar-ref"><i class="bi bi-book"></i></span><div><strong>Saylor Academy</strong><br><small class="texto-suave">Organización sin fines de lucro</small></div></div></td>
+                <td>Fundación educativa creada por él en 1999.</td>
+                <td><span class="texto-suave">saylor.org</span></td>
+                <td class="text-end"><button class="btn btn-copiar" data-contacto="https://www.saylor.org" onclick="copiarContacto(this)"><i class="bi bi-clipboard"></i> Copiar</button></td>
+              </tr>
+              <tr>
+                <td><div class="d-flex align-items-center gap-3"><span class="avatar-ref"><i class="bi bi-mortarboard"></i></span><div><strong>MIT</strong><br><small class="texto-suave">Massachusetts Institute of Technology</small></div></div></td>
+                <td>Universidad donde obtuvo sus dos licenciaturas (1987).</td>
+                <td><span class="texto-suave">mit.edu</span></td>
+                <td class="text-end"><button class="btn btn-copiar" data-contacto="https://www.mit.edu" onclick="copiarContacto(this)"><i class="bi bi-clipboard"></i> Copiar</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="sin-resultados" class="text-center texto-suave py-4 mb-0 d-none">Ninguna referencia coincide con la búsqueda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FUENTES (lista numerada) + ACORDEÓN DE PREGUNTAS ===== -->
+  <section class="pt-0">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-6 revelar">
+          <span class="etiqueta">Fuentes</span>
+          <h2 class="h3 mt-2 mb-4">Fuentes consultadas</h2>
+          <ol class="list-group list-group-numbered lista-contacto">
+            <li class="list-group-item"><a href="https://www.michael.com/biography">Biografía oficial — michael.com</a></li>
+            <li class="list-group-item"><a href="https://en.wikipedia.org/wiki/Michael_J._Saylor">Michael J. Saylor — Wikipedia</a></li>
+            <li class="list-group-item"><a href="https://www.rootdata.com/news/812399">Tenencias de BTC al 01/11/2026 — RootData</a></li>
+            <li class="list-group-item"><a href="https://www.theblock.co/post/394455/what-are-mstr-strk-and-strc-strategys-stock-and-preferred-shares-explained">Acciones preferentes de Strategy — The Block</a></li>
+            <li class="list-group-item"><a href="https://cointelegraph.com/news/who-is-michael-saylor">Perfil y biografía — Cointelegraph</a></li>
+            <li class="list-group-item"><a href="https://www.saylor.org">Saylor Academy — saylor.org</a></li>
+          </ol>
+        </div>
+        <div class="col-lg-6 revelar">
+          <span class="etiqueta">Preguntas</span>
+          <h2 class="h3 mt-2 mb-4">Sobre estas referencias</h2>
+          <div class="accordion accordion-perfil" id="acordeon-ref">
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r1">¿Por qué no hay teléfonos ni correos personales?</button></h3>
+              <div id="r1" class="accordion-collapse collapse" data-bs-parent="#acordeon-ref"><div class="accordion-body texto-suave">Porque son personas reales: solo se muestran canales públicos e institucionales.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r2">¿Cómo se verifica la información?</button></h3>
+              <div id="r2" class="accordion-collapse collapse" data-bs-parent="#acordeon-ref"><div class="accordion-body texto-suave">Cada dato del sitio proviene de las fuentes listadas a la izquierda.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r3">¿Este es un sitio oficial?</button></h3>
+              <div id="r3" class="accordion-collapse collapse" data-bs-parent="#acordeon-ref"><div class="accordion-body texto-suave">No. Es un trabajo académico de la materia Programación Web en Univalle.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>Sitio académico no oficial · Programación Web · Univalle · <span id="anio"></span></span>
+      <span>Elaborado por Dariel Isaias Medero Diaz</span>
+    </div>
+  </footer>
+
+  <button id="btn-subir" title="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

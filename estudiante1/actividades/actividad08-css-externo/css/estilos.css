@@ -1,0 +1,60 @@
+/*aqui colocamos las reglas css*/
+/*utilizamos selectores para aplicar reglas css al html*/
+#descripcion1{
+    color: rgb(238, 255, 3);
+    background-color: crimson;
+    font-family: 'Courier New', Courier, monospace; /*tipo de fuente*/
+    font-size: 30px; /*tamaño del texto*/
+    font-style: italic; /*cursica*/
+    font-weight: bold; /*negrilla*/
+}
+.titulo1{
+    color: black;
+    background-color: cadetblue;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+}
+.titulo2{
+    color: black;
+    background-color: rgb(25, 71, 224);
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+}
+#descripcion2{
+    color: aqua;
+    background-color: violet;
+    font-family: 'Courier New', Courier, monospace; /*tipo de fuente*/
+    font-size: 30px; /*tamaño del texto*/
+    font-style: italic; /*cursica*/
+    font-weight: bold; /*negrilla*/
+}
+#descripcion3{
+    color: yellow;
+    background-color: black;
+    font-family: 'Courier New', Courier, monospace; /*tipo de fuente*/
+    font-size: 30px; /*tamaño del texto*/
+    font-style: italic; /*cursica*/
+    font-weight: bold; /*negrilla*/
+}
+#descripcion4{
+    color: red;
+    background-color: mediumblue;
+    font-family: 'Courier New', Courier, monospace; /*tipo de fuente*/
+    font-size: 30px; /*tamaño del texto*/
+    font-style: italic; /*cursica*/
+    font-weight: bold; /*negrilla*/
+}
+#fondo1{
+    background-color: black;
+}
+#fondo2{
+    background-color: rgb(236, 46, 12);
+}
+#fondo3{
+    background-color: rgb(245, 141, 6);
+}
+#fondo4{
+    background-color: rgb(229, 255, 0);
+}

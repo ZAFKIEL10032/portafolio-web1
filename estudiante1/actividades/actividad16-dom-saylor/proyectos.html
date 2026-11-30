@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Saylor | Proyectos</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="vendor/fuentes.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-pagina="proyectos">
+  <div id="barra-progreso"></div>
+
+  <nav class="navbar navbar-expand-xl navbar-perfil fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><span class="marca-icono"><i class="bi bi-currency-bitcoin"></i></span>M. Saylor</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-1">
+          <li class="nav-item"><a class="nav-link" data-link="inicio" href="index.html">Datos y contacto</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="perfil" href="perfil.html">Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="experiencia" href="experiencia.html">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="formacion" href="formacion.html">Formación</a></li>
+          <li class="nav-item"><a class="nav-link nav-strategy" data-link="strategy" href="strategy.html"><i class="bi bi-currency-bitcoin"></i> Strategy</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="referencias" href="referencias.html">Referencias</a></li>
+          <li class="nav-item ms-xl-2"><button id="btn-tema" class="btn-tema" title="Cambiar a tema claro"><i class="bi bi-sun"></i></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== CARRUSEL DE PROYECTOS DESTACADOS (Bootstrap carousel) ===== -->
+  <header style="padding-top: 7rem;">
+    <div class="container">
+      <span class="etiqueta">Proyectos</span>
+      <h1 class="mt-3 mb-4">Proyectos destacados</h1>
+      <div id="carrusel" class="carousel slide carrusel-proyectos" data-bs-ride="carousel" data-bs-interval="5000">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carrusel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Proyecto 1"></button>
+          <button type="button" data-bs-target="#carrusel" data-bs-slide-to="1" aria-label="Proyecto 2"></button>
+          <button type="button" data-bs-target="#carrusel" data-bs-slide-to="2" aria-label="Proyecto 3"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="slide-fondo slide-1">
+              <i class="bi bi-currency-bitcoin decoracion"></i>
+              <div><span class="badge bg-dark mb-2">Desde 2020</span><h3>Tesorería en bitcoin de Strategy</h3><p>Pionera entre las empresas públicas en adoptar bitcoin como su principal activo de reserva.</p><a href="strategy.html" class="btn btn-light btn-sm rounded-pill px-3 fw-semibold">Ver apartado completo <i class="bi bi-arrow-right"></i></a></div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="slide-fondo slide-2">
+              <i class="bi bi-mortarboard decoracion"></i>
+              <div><span class="badge bg-light text-dark mb-2">Desde 1999</span><h3>Saylor Academy</h3><p>Cursos universitarios gratuitos y abiertos para cualquier persona con conexión a internet.</p></div>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="slide-fondo slide-3">
+              <i class="bi bi-phone decoracion"></i>
+              <div><span class="badge bg-light text-dark mb-2">2012</span><h3>The Mobile Wave</h3><p>Libro sobre cómo la computación móvil transformaría industrias completas.</p></div>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carrusel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span><span class="visually-hidden">Anterior</span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carrusel" data-bs-slide="next"><span class="carousel-control-next-icon"></span><span class="visually-hidden">Siguiente</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== GRILLA DE TARJETAS (se pueden agregar y eliminar con JS) ===== -->
+  <section>
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <span class="etiqueta">Portafolio</span>
+          <h2 class="mt-2 mb-0">Todos los proyectos <span class="badge rounded-pill text-bg-warning fs-6 align-middle" id="total-proyectos">0</span></h2>
+        </div>
+        <button class="btn btn-naranja" data-bs-toggle="modal" data-bs-target="#modal-proyecto"><i class="bi bi-plus-lg me-1"></i> Agregar proyecto</button>
+      </div>
+
+      <div class="row g-4" id="grilla-proyectos">
+        <div class="col-md-6 col-lg-4">
+          <div class="panel tarjeta-proyecto tarjeta-brillo">
+            <div class="proyecto-cabecera grad-1"><span class="proyecto-num">01</span><i class="bi bi-bar-chart-fill"></i></div>
+            <div class="proyecto-cuerpo">
+              <div class="d-flex gap-2 mb-3"><span class="chip">Software</span><span class="chip chip-neutro">1989</span></div>
+              <h3 class="h5"><a href="strategy.html" class="text-reset">MicroStrategy / Strategy <i class="bi bi-arrow-up-right small texto-naranja"></i></a></h3>
+              <p class="texto-suave">Software de inteligencia de negocios y analítica empresarial, cofundado en 1989.</p>
+              <div class="proyecto-pie"><span class="estado"><span class="punto"></span>Activo</span><button class="btn-eliminar"><i class="bi bi-trash3"></i> Quitar</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="panel tarjeta-proyecto tarjeta-brillo">
+            <div class="proyecto-cabecera grad-2"><span class="proyecto-num">02</span><i class="bi bi-currency-bitcoin"></i></div>
+            <div class="proyecto-cuerpo">
+              <div class="d-flex gap-2 mb-3"><span class="chip">Finanzas</span><span class="chip chip-neutro">2020</span></div>
+              <h3 class="h5">Estrategia de tesorería bitcoin</h3>
+              <p class="texto-suave">Acumulación de bitcoin como reserva corporativa: 849 327 BTC al 1 de noviembre de 2026.</p>
+              <div class="proyecto-pie"><span class="estado"><span class="punto"></span>Activo</span><button class="btn-eliminar"><i class="bi bi-trash3"></i> Quitar</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="panel tarjeta-proyecto tarjeta-brillo">
+            <div class="proyecto-cabecera grad-4"><span class="proyecto-num">03</span><i class="bi bi-mortarboard-fill"></i></div>
+            <div class="proyecto-cuerpo">
+              <div class="d-flex gap-2 mb-3"><span class="chip">Educación</span><span class="chip chip-neutro">1999</span></div>
+              <h3 class="h5">Saylor Academy</h3>
+              <p class="texto-suave">Organización sin fines de lucro que ofrece cursos universitarios gratuitos en línea.</p>
+              <div class="proyecto-pie"><span class="estado"><span class="punto"></span>Activo</span><button class="btn-eliminar"><i class="bi bi-trash3"></i> Quitar</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="panel tarjeta-proyecto tarjeta-brillo">
+            <div class="proyecto-cabecera grad-3"><span class="proyecto-num">04</span><i class="bi bi-house-lock-fill"></i></div>
+            <div class="proyecto-cuerpo">
+              <div class="d-flex gap-2 mb-3"><span class="chip">Hogar</span><span class="chip chip-neutro">2000</span></div>
+              <h3 class="h5">Alarm.com</h3>
+              <p class="texto-suave">Plataforma pionera de seguridad y automatización del hogar, vendida en 2009.</p>
+              <div class="proyecto-pie"><span class="estado cerrado"><span class="punto"></span>Vendida</span><button class="btn-eliminar"><i class="bi bi-trash3"></i> Quitar</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="panel tarjeta-proyecto tarjeta-brillo">
+            <div class="proyecto-cabecera grad-6"><span class="proyecto-num">05</span><i class="bi bi-telephone-inbound-fill"></i></div>
+            <div class="proyecto-cuerpo">
+              <div class="d-flex gap-2 mb-3"><span class="chip">Nube</span><span class="chip chip-neutro">2013</span></div>
+              <h3 class="h5">Angel.com</h3>
+              <p class="texto-suave">Servicio en la nube de respuesta de voz interactiva, vendido a Genesys en 2013.</p>
+              <div class="proyecto-pie"><span class="estado cerrado"><span class="punto"></span>Vendida</span><button class="btn-eliminar"><i class="bi bi-trash3"></i> Quitar</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="panel tarjeta-proyecto tarjeta-brillo">
+            <div class="proyecto-cabecera grad-5"><span class="proyecto-num">06</span><i class="bi bi-book-half"></i></div>
+            <div class="proyecto-cuerpo">
+              <div class="d-flex gap-2 mb-3"><span class="chip">Libro</span><span class="chip chip-neutro">2012</span></div>
+              <h3 class="h5">The Mobile Wave</h3>
+              <p class="texto-suave">Libro de 2012 sobre la revolución de la computación móvil.</p>
+              <div class="proyecto-pie"><span class="estado cerrado"><span class="punto"></span>Publicado</span><button class="btn-eliminar"><i class="bi bi-trash3"></i> Quitar</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p id="sin-proyectos" class="text-center texto-suave py-5 d-none">No hay proyectos. Agrega uno con el botón de arriba.</p>
+    </div>
+  </section>
+
+  <!-- ===== MODAL PARA AGREGAR PROYECTO (Bootstrap modal) ===== -->
+  <div class="modal fade" id="modal-proyecto" tabindex="-1" aria-labelledby="titulo-modal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content panel">
+        <form id="form-proyecto">
+          <div class="modal-header border-0">
+            <h2 class="modal-title h5" id="titulo-modal">Nuevo proyecto</h2>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3"><label for="p-nombre" class="form-label">Nombre del proyecto</label><input id="p-nombre" class="form-control" required placeholder="Ej.: Conferencias Bitcoin for Corporations"></div>
+            <div class="mb-3"><label for="p-desc" class="form-label">Descripción</label><textarea id="p-desc" class="form-control" rows="3" required></textarea></div>
+            <div class="row g-3">
+              <div class="col-6"><label for="p-anio" class="form-label">Año / etiqueta</label><input id="p-anio" class="form-control" placeholder="2026"></div>
+              <div class="col-6"><label for="p-icono" class="form-label">Categoría</label>
+                <select id="p-icono" class="form-select">
+                  <option value="bi-lightbulb-fill" data-categoria="Idea" data-color="grad-2">Idea</option>
+                  <option value="bi-cpu-fill" data-categoria="Tecnología" data-color="grad-3">Tecnología</option>
+                  <option value="bi-mic-fill" data-categoria="Conferencia" data-color="grad-5">Conferencia</option>
+                  <option value="bi-graph-up-arrow" data-categoria="Finanzas" data-color="grad-1">Finanzas</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-0">
+            <button type="button" class="btn btn-contorno" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-naranja">Agregar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pie">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>Sitio académico no oficial · Programación Web · Univalle · <span id="anio"></span></span>
+      <span>Elaborado por Dariel Isaias Medero Diaz</span>
+    </div>
+  </footer>
+
+  <button id="btn-subir" title="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

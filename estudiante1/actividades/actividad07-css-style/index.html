@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    table {
+        background-color: brown;
+    }
+
+    input {
+        color: red;
+        background-color: orange;
+    }
+
+    #titulo1 {
+        color: white;
+        background-color: black;
+    }
+
+    #titulo2 {
+        color: blueviolet;
+        background-color: white;
+    }
+
+    #poema1 {
+        color: white;
+        background-color: salmon;
+    }
+
+    #selector {
+        color: white;
+        background-color: black;
+    }
+
+    .mirada {
+        color: blue;
+        background-color: yellow;
+    }
+
+    .clase {
+        color: azure;
+        background-color: darkblue;
+    }
+
+    #input-id {
+        color: white;
+        background-color: purple;
+    }
+
+    .input-clase {
+        color: yellow;
+        background-color: green;
+    }
+
+    textarea {
+        color: white;
+        background-color: brown;
+    }
+</style>
+
+<body>
+    <!--1: utilizando el atributo style-->
+    <h2 style="color: blue; background-color: rgb(28, 204, 204);">Incluyendo css al html</h2>
+    <h3 style="color: white; background-color: blue;">Tabla de poemas</h3>
+    <table border="1">
+        <tr>
+            <td id="titulo1">POEMA</td>
+            <td id="titulo2">SELECTOR</td>
+        </tr>
+        <tr>
+            <td id="poema1">
+                La luna mira al mar,
+                el mar la mira a ella;
+                y yo miro la noche
+                buscando alguna estrella.
+            </td>
+            <td id="selector">selector por id (poema1)</td>
+        </tr>
+        <tr>
+            <td class="mirada">
+                No sé qué tiene tu mirada,
+                que cuando me mira a mí,
+                el mundo se queda en silencio
+                y solo te escucho a ti.
+            </td>
+            <td class="clase">
+                selector por clase (mirada)
+            </td>
+        </tr>
+    </table><br>
+    <table border="1">
+        <tr>
+            <td>1</td>
+            <td>2</td>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>2</td>
+        </tr>
+    </table><br>
+    <input type="text" value="texto ejemplo"><br>
+    <input type="text" value="otro input"><br>
+    <input type="text" value="otro input"><br><br>
+
+    <form>
+        <input type="text" id="input-id" value="Input seleccionado por ID"><br><br>
+        <input type="password" class="input-clase" value="123456"><br><br>
+        <textarea placeholder="ingresar texto"></textarea>
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Saylor | Perfil profesional</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="vendor/fuentes.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-pagina="perfil">
+  <div id="barra-progreso"></div>
+
+  <nav class="navbar navbar-expand-xl navbar-perfil fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><span class="marca-icono"><i class="bi bi-currency-bitcoin"></i></span>M. Saylor</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-1">
+          <li class="nav-item"><a class="nav-link" data-link="inicio" href="index.html">Datos y contacto</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="perfil" href="perfil.html">Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="experiencia" href="experiencia.html">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="formacion" href="formacion.html">Formación</a></li>
+          <li class="nav-item"><a class="nav-link nav-strategy" data-link="strategy" href="strategy.html"><i class="bi bi-currency-bitcoin"></i> Strategy</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="referencias" href="referencias.html">Referencias</a></li>
+          <li class="nav-item ms-xl-2"><button id="btn-tema" class="btn-tema" title="Cambiar a tema claro"><i class="bi bi-sun"></i></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== CABECERA CENTRADA ===== -->
+  <header class="cabecera-pagina text-center">
+    <div class="container">
+      <span class="etiqueta">Perfil profesional</span>
+      <h1 class="mt-3">Tecnología, datos y bitcoin</h1>
+      <p class="frase-grande mx-auto mt-4" style="max-width: 860px;">
+        Más de <span>tres décadas</span> construyendo software de análisis empresarial
+        y, desde 2020, liderando la estrategia de <span>tesorería en bitcoin</span> más grande del mundo corporativo.
+      </p>
+    </div>
+  </header>
+
+  <!-- ===== RESUMEN CON FOTO VERTICAL ===== -->
+  <section>
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5 revelar">
+          <!-- Fotografía opcional: img/saylor-2.jpg -->
+          <div class="foto-marco foto-vertical" data-iniciales="M.J.S.">
+            <img src="img/saylor-2.jpg" alt="Michael Saylor en una conferencia">
+          </div>
+        </div>
+        <div class="col-lg-7 revelar">
+          <span class="etiqueta">Resumen</span>
+          <h2 class="mt-2 mb-4">¿Quién es Michael Saylor?</h2>
+          <p>
+            Michael J. Saylor es un empresario estadounidense formado en el <strong>MIT</strong>, cofundador de
+            <strong>MicroStrategy</strong> (hoy Strategy), empresa de software de inteligencia de negocios (Business Intelligence)
+            que ayuda a las organizaciones a analizar grandes volúmenes de datos para tomar decisiones.
+          </p>
+          <p>
+            Fue director ejecutivo (CEO) desde la fundación en 1989 hasta agosto de 2022, cuando pasó a ser
+            <strong>presidente ejecutivo</strong>. En agosto de 2020 la empresa empezó a comprar bitcoin como
+            activo principal de reserva, una decisión que transformó su modelo de negocio.
+          </p>
+          <p id="parrafo-extra" class="d-none">
+            Además de su trabajo empresarial, es autor del libro <em>The Mobile Wave</em> (2012), sobre cómo la
+            computación móvil cambiaría la economía, y fundador de la organización sin fines de lucro
+            <strong>Saylor Academy</strong>, que ofrece cursos universitarios gratuitos en línea. También fundó
+            empresas como Alarm.com y Angel.com.
+          </p>
+          <button id="btn-leer-mas" class="btn btn-contorno mt-2">Leer más <i class="bi bi-chevron-down ms-1"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AÑOS POR ÁREA (barras de progreso) + COMPETENCIAS (badges) ===== -->
+  <section class="pt-0">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6 revelar">
+          <div class="panel p-4 p-md-5 h-100 tarjeta-brillo">
+            <span class="etiqueta">Trayectoria</span>
+            <h3 class="mt-2 mb-4">Años dedicados por área</h3>
+            <div class="barra-area">
+              <div class="d-flex justify-content-between mb-2"><span>Software empresarial (desde 1989)</span><strong data-anio-inicio="1989" class="anios-area">—</strong></div>
+              <div class="progress"><div class="progress-bar" data-inicio="1989"></div></div>
+            </div>
+            <div class="barra-area">
+              <div class="d-flex justify-content-between mb-2"><span>Educación abierta (desde 1999)</span><strong data-anio-inicio="1999" class="anios-area">—</strong></div>
+              <div class="progress"><div class="progress-bar" data-inicio="1999"></div></div>
+            </div>
+            <div class="barra-area">
+              <div class="d-flex justify-content-between mb-2"><span>Escritura y divulgación (desde 2012)</span><strong data-anio-inicio="2012" class="anios-area">—</strong></div>
+              <div class="progress"><div class="progress-bar" data-inicio="2012"></div></div>
+            </div>
+            <div class="barra-area mb-0">
+              <div class="d-flex justify-content-between mb-2"><span>Estrategia bitcoin (desde 2020)</span><strong data-anio-inicio="2020" class="anios-area">—</strong></div>
+              <div class="progress"><div class="progress-bar" data-inicio="2020"></div></div>
+            </div>
+            <p class="small texto-suave mt-4 mb-0">Las barras se calculan con JavaScript según el año actual.</p>
+          </div>
+        </div>
+        <div class="col-lg-6 revelar">
+          <div class="panel p-4 p-md-5 h-100 tarjeta-brillo">
+            <span class="etiqueta">Competencias</span>
+            <h3 class="mt-2 mb-4">Áreas de conocimiento</h3>
+            <div class="nube-badges d-flex flex-wrap gap-2 mb-4">
+              <span class="badge" data-desc="Software que convierte datos empresariales en reportes y tableros para decidir mejor.">Business Intelligence</span>
+              <span class="badge" data-desc="Su formación en el MIT incluyó modelado y simulación por computadora.">Simulación y modelado</span>
+              <span class="badge" data-desc="Dirigió una empresa de software durante más de 30 años.">Dirección de empresas</span>
+              <span class="badge" data-desc="Impulsó que Strategy use bitcoin como principal activo de tesorería.">Bitcoin</span>
+              <span class="badge" data-desc="Financiamiento mediante acciones, bonos convertibles y acciones preferentes.">Mercados de capital</span>
+              <span class="badge" data-desc="Fundó Saylor Academy para ofrecer cursos gratuitos en línea.">Educación abierta</span>
+              <span class="badge" data-desc="Autor de The Mobile Wave (2012).">Escritura</span>
+              <span class="badge" data-desc="Titular de decenas de patentes tecnológicas.">Innovación</span>
+            </div>
+            <p class="descripcion-badge texto-suave" id="descripcion-badge">Pasa el mouse sobre una competencia para ver su descripción.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ENFOQUE (lista) ===== -->
+  <section class="pt-0">
+    <div class="container" style="max-width: 900px;">
+      <div class="revelar">
+        <span class="etiqueta">Enfoque profesional</span>
+        <h2 class="mt-2 mb-4">En qué se ha centrado su carrera</h2>
+        <ul class="lista-enfoque">
+          <li><i class="bi bi-bar-chart-line-fill"></i><div><strong>Analítica empresarial.</strong> <span class="texto-suave">Herramientas para que empresas y gobiernos analicen sus datos.</span></div></li>
+          <li><i class="bi bi-phone-fill"></i><div><strong>Computación móvil y en la nube.</strong> <span class="texto-suave">Tema central de su libro y de varias de sus empresas.</span></div></li>
+          <li><i class="bi bi-currency-bitcoin"></i><div><strong>Bitcoin como reserva de valor.</strong> <span class="texto-suave">Estrategia de tesorería corporativa adoptada por Strategy desde 2020.</span></div></li>
+          <li><i class="bi bi-mortarboard-fill"></i><div><strong>Acceso libre a la educación.</strong> <span class="texto-suave">Cursos universitarios gratuitos a través de Saylor Academy.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>Sitio académico no oficial · Programación Web · Univalle · <span id="anio"></span></span>
+      <span>Elaborado por Dariel Isaias Medero Diaz</span>
+    </div>
+  </footer>
+
+  <button id="btn-subir" title="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

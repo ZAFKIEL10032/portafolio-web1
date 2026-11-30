@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Michael Saylor | Experiencia laboral</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="vendor/fuentes.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-pagina="experiencia">
+  <div id="barra-progreso"></div>
+
+  <nav class="navbar navbar-expand-xl navbar-perfil fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><span class="marca-icono"><i class="bi bi-currency-bitcoin"></i></span>M. Saylor</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-xl-center gap-xl-1">
+          <li class="nav-item"><a class="nav-link" data-link="inicio" href="index.html">Datos y contacto</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="perfil" href="perfil.html">Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="experiencia" href="experiencia.html">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="formacion" href="formacion.html">Formación</a></li>
+          <li class="nav-item"><a class="nav-link nav-strategy" data-link="strategy" href="strategy.html"><i class="bi bi-currency-bitcoin"></i> Strategy</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="proyectos" href="proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" data-link="referencias" href="referencias.html">Referencias</a></li>
+          <li class="nav-item ms-xl-2"><button id="btn-tema" class="btn-tema" title="Cambiar a tema claro"><i class="bi bi-sun"></i></button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== CABECERA A LA IZQUIERDA ===== -->
+  <header class="cabecera-pagina">
+    <div class="container">
+      <div class="row align-items-end g-4">
+        <div class="col-lg-7">
+          <span class="etiqueta">Experiencia laboral</span>
+          <h1 class="mt-3 mb-0">Una carrera de<br><span class="texto-naranja">37 años</span> en tecnología</h1>
+        </div>
+        <div class="col-lg-5">
+          <p class="texto-suave mb-0">De consultor en simulación por computadora a fundador de una empresa que cotiza en Nasdaq y que hoy guarda más del 4 % del suministro total de bitcoin.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== LÍNEA DE TIEMPO CON FILTROS ===== -->
+  <section>
+    <div class="container" style="max-width: 920px;">
+      <div class="filtros d-flex flex-wrap gap-2 mb-5" id="filtros">
+        <button class="btn activo" data-filtro="todos">Todos</button>
+        <button class="btn" data-filtro="empresa">Empresas</button>
+        <button class="btn" data-filtro="liderazgo">Cargos</button>
+        <button class="btn" data-filtro="bitcoin">Bitcoin</button>
+        <button class="btn" data-filtro="filantropia">Educación y libros</button>
+      </div>
+      <p class="texto-suave small mb-4">Mostrando <strong id="cantidad-hitos">11</strong> hitos</p>
+
+      <div class="timeline">
+        <div class="hito revelar" data-categoria="empresa">
+          <div class="panel"><span class="anio">1987 – 1989</span>
+            <h3 class="h5 mt-1">Consultor en modelado y simulación</h3>
+            <p class="texto-suave mb-0">Tras graduarse del MIT trabajó en Federal Group, Inc. y luego como consultor de DuPont desarrollando modelos de simulación por computadora.</p></div>
+        </div>
+        <div class="hito revelar" data-categoria="empresa">
+          <div class="panel"><span class="anio">1989</span>
+            <h3 class="h5 mt-1">Cofunda MicroStrategy</h3>
+            <p class="texto-suave mb-0">A los 24 años, con un contrato de consultoría de DuPont por 250 000 USD, funda la empresa junto a Sanju Bansal, su compañero del MIT.</p></div>
+        </div>
+        <div class="hito revelar" data-categoria="empresa">
+          <div class="panel"><span class="anio">1998</span>
+            <h3 class="h5 mt-1">Salida a bolsa</h3>
+            <p class="texto-suave mb-0">MicroStrategy comienza a cotizar en el Nasdaq bajo el símbolo MSTR.</p></div>
+        </div>
+        <div class="hito revelar" data-categoria="filantropia">
+          <div class="panel"><span class="anio">1999</span>
+            <h3 class="h5 mt-1">Crea The Saylor Foundation</h3>
+            <p class="texto-suave mb-0">Organización sin fines de lucro que luego se convertiría en Saylor Academy, con cursos universitarios gratuitos.</p></div>
+        </div>
+        <div class="hito revelar" data-categoria="liderazgo">
+          <div class="panel"><span class="anio">2000</span>
+            <h3 class="h5 mt-1">Reexpresión de resultados</h3>
+            <p class="texto-suave mb-0">Durante la crisis de las punto com, la empresa corrige sus estados financieros de años anteriores y Saylor llega a un acuerdo con la SEC. La compañía continúa operando.</p></div>
+        </div>
+        <div class="hito revelar" data-categoria="empresa">
+          <div class="panel"><span class="anio">2000 – 2009</span>
+            <h3 class="h5 mt-1">Alarm.com</h3>
+            <p class="texto-suave mb-0">Plataforma pionera de seguridad y automatización del hogar, incubada dentro de MicroStrategy y vendida en 2009.</p></div>
+        </div>
+        <div class="hito revelar" data-categoria="filantropia">
+          <div class="panel"><span class="anio">2012</span>
+            <h3 class="h5 mt-1">Publica <em>The Mobile Wave</em></h3>
+            <p class="texto-suave mb-0">Libro sobre el impacto de la computación móvil en la economía y la sociedad.</p></div>
+        </div>
+        <div class="hito revelar" data-categoria="bitcoin">
+          <div class="panel"><span class="anio">Agosto 2020</span>
+            <h3 class="h5 mt-1">Primera compra de bitcoin</h3>
+            <p class="texto-suave mb-0">MicroStrategy adquiere 21 454 BTC y adopta bitcoin como principal activo de reserva de su tesorería.</p></div>
+        </div>
+        <div class="hito revelar" data-categoria="liderazgo">
+          <div class="panel"><span class="anio">Agosto 2022</span>
+            <h3 class="h5 mt-1">Pasa a presidente ejecutivo</h3>
+            <p class="texto-suave mb-0">Deja el cargo de CEO, que asume Phong Le, y se enfoca en la estrategia de bitcoin como Executive Chairman.</p></div>
+        </div>
+        <div class="hito revelar" data-categoria="empresa">
+          <div class="panel"><span class="anio">2025</span>
+            <h3 class="h5 mt-1">MicroStrategy pasa a llamarse Strategy</h3>
+            <p class="texto-suave mb-0">La empresa cambia de marca para reflejar su enfoque como compañía de tesorería en bitcoin.</p></div>
+        </div>
+        <div class="hito revelar" data-categoria="bitcoin">
+          <div class="panel"><span class="anio">Noviembre 2026</span>
+            <h3 class="h5 mt-1">849 327 BTC en tesorería</h3>
+            <p class="texto-suave mb-0">Strategy reporta 849 327 bitcoins al 1 de noviembre de 2026, más del 4 % del límite de 21 millones.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TABLA DE CARGOS ===== -->
+  <section class="pt-0">
+    <div class="container">
+      <div class="panel p-4 p-md-5 revelar">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+          <div>
+            <span class="etiqueta">Resumen</span>
+            <h2 class="h3 mt-2 mb-0">Cargos ocupados</h2>
+          </div>
+          <small class="texto-suave"><i class="bi bi-hand-index me-1"></i>Haz clic en una fila para resaltarla</small>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-striped tabla-cargos align-middle mb-0" id="tabla-cargos">
+            <thead>
+              <tr><th>Cargo</th><th>Organización</th><th>Periodo</th><th>Estado</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Cofundador y director ejecutivo (CEO)</td><td>MicroStrategy</td><td>1989 – 2022</td><td><span class="badge text-bg-secondary">Finalizado</span></td></tr>
+              <tr><td>Presidente del directorio</td><td>MicroStrategy / Strategy</td><td>1989 – actualidad</td><td><span class="badge text-bg-warning">Vigente</span></td></tr>
+              <tr><td>Presidente ejecutivo (Executive Chairman)</td><td>Strategy</td><td>2022 – actualidad</td><td><span class="badge text-bg-warning">Vigente</span></td></tr>
+              <tr><td>Fundador</td><td>Saylor Academy</td><td>1999 – actualidad</td><td><span class="badge text-bg-warning">Vigente</span></td></tr>
+              <tr><td>Fundador</td><td>Alarm.com</td><td>2000 – 2009</td><td><span class="badge text-bg-secondary">Vendida</span></td></tr>
+              <tr><td>Fundador</td><td>Angel.com</td><td>hasta 2013</td><td><span class="badge text-bg-secondary">Vendida</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+      <span>Sitio académico no oficial · Programación Web · Univalle · <span id="anio"></span></span>
+      <span>Elaborado por Dariel Isaias Medero Diaz</span>
+    </div>
+  </footer>
+
+  <button id="btn-subir" title="Volver arriba"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
